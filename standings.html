@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- === Meta Tags === -->
+    <title>جدول الترتيب - 90+ كورة | ترتيب الدوريات والفرق</title>
+    <meta name="description" content="تابع جداول ترتيب جميع دوريات كرة القدم العالمية والعربية - الدوري الإنجليزي، الإسباني، الإيطالي، الألماني، الفرنسي، والمصري">
+    <meta name="keywords" content="جدول الدوري, ترتيب الفرق, نقاط الدوري, ترتيب البطولات, جدول الترتيب المصري, ترتيب الدوري الإنجليزي">
+    <meta name="author" content="90+ كورة">
+    
+    <!-- === Open Graph === -->
+    <meta property="og:title" content="جدول الترتيب - 90+ كورة">
+    <meta property="og:description" content="تابع ترتيب الفرق في جميع دوريات كرة القدم">
+    <meta property="og:image" content="https://90plus.com/images/standings-og.jpg">
+    <meta property="og:url" content="https://90plus.com/standings.html">
+    
+    <!-- === Twitter Cards === -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="جدول الترتيب - 90+ كورة">
+    
+    <!-- === Structured Data === -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "جدول الترتيب - 90+ كورة",
+        "description": "صفحة جداول ترتيب دوريات كرة القدم",
+        "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "الرئيسية",
+                    "item": "https://90plus.com/index.html"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "الترتيب",
+                    "item": "https://90plus.com/standings.html"
+                }
+            ]
+        }
+    }
+    </script>
+    
+    <!-- === CSS Files === -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    
+    <!-- === Fonts & Icons === -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- === Favicon === -->
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+    
+    <!-- === Language Alternates === -->
+    <link rel="alternate" hreflang="ar" href="https://90plus.com/standings.html">
+    <link rel="alternate" hreflang="en" href="https://90plus.com/en/standings.html">
+    
+    <style>
+        /* Page Specific Styles for Standings */
+        .standings-page-header {
+            background: linear-gradient(135deg, rgba(0, 122, 255, 0.1), rgba(0, 122, 255, 0.05));
+            padding: 3rem 0;
+            border-bottom: 3px solid var(--upcoming-blue);
+            margin-bottom: 2rem;
+        }
+        
+        .league-tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--gray);
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary-green) var(--dark-gray);
+        }
+        
+        .league-tabs::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .league-tabs::-webkit-scrollbar-track {
+            background: var(--dark-gray);
+            border-radius: 3px;
+        }
+        
+        .league-tabs::-webkit-scrollbar-thumb {
+            background: var(--primary-green);
+            border-radius: 3px;
+        }
+        
+        .league-tab {
+            padding: 0.8rem 1.5rem;
+            background: var(--dark-gray);
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: fit-content;
+        }
+        
+        .league-tab:hover {
+            border-color: var(--upcoming-blue);
+            transform: translateY(-2px);
+        }
+        
+        .league-tab.active {
+            background: var(--upcoming-blue);
+            color: var(--white);
+            border-color: var(--upcoming-blue);
+        }
+        
+        .league-tab-logo {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+        
+        .standings-legend {
+            background: var(--dark-gray);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--gray);
+        }
+        
+        .legend-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+        
+        .legend-champions-league { background: var(--champions-league); }
+        .legend-europa-league { background: var(--europa-league); }
+        .legend-conference-league { background: var(--conference-league); }
+        .legend-relegation { background: var(--relegation); }
+        
+        .standings-table-container {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            background: var(--dark-gray);
+            border-radius: 12px;
+            border: 1px solid var(--gray);
+            position: relative;
+        }
+        
+        .standings-table {
+            width: 100%;
+            min-width: 800px;
+            border-collapse: collapse;
+        }
+        
+        .standings-table thead {
+            background: var(--upcoming-blue);
+        }
+        
+        .standings-table th {
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            color: var(--white);
+            border-bottom: 2px solid var(--upcoming-blue-dark);
+            white-space: nowrap;
+        }
+        
+        .standings-table th.team {
+            text-align: right;
+            padding-right: 1.5rem;
+        }
+        
+        .standings-table th.points {
+            background: var(--upcoming-blue-dark);
+        }
+        
+        .standings-table tbody tr {
+            border-bottom: 1px solid var(--gray);
+            transition: background-color 0.3s ease;
+        }
+        
+        .standings-table tbody tr:hover {
+            background: var(--gray);
+        }
+        
+        .standings-table td {
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .team-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-align: right;
+            padding-right: 1.5rem;
+        }
+        
+        .team-logo-small {
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+        }
+        
+        .team-name {
+            flex: 1;
+            font-weight: 600;
+        }
+        
+        .team-form {
+            display: flex;
+            gap: 2px;
+            justify-content: center;
+        }
+        
+        .form-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        
+        .form-win { background: var(--primary-green); }
+        .form-draw { background: var(--cta-yellow); }
+        .form-loss { background: var(--live-red); }
+        
+        .position-cell {
+            font-weight: bold;
+            width: 40px;
+            text-align: center;
+        }
+        
+        .points-cell {
+            font-weight: bold;
+            color: var(--upcoming-blue);
+            background: rgba(0, 122, 255, 0.1);
+        }
+        
+        /* Color coding for positions */
+        .champions-league-row {
+            border-left: 4px solid var(--champions-league);
+        }
+        
+        .europa-league-row {
+            border-left: 4px solid var(--europa-league);
+        }
+        
+        .conference-league-row {
+            border-left: 4px solid var(--conference-league);
+        }
+        
+        .relegation-row {
+            border-left: 4px solid var(--relegation);
+        }
+        
+        /* Statistics Section */
+        .standings-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-item {
+            background: var(--dark-gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--gray);
+        }
+        
+        .stat-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+        
+        /* Season Selector */
+        .season-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .season-selector label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .season-selector select {
+            padding: 0.5rem 1rem;
+            background: var(--black);
+            border: 1px solid var(--gray);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+        
+        /* Loading States */
+        .loading-standings {
+            padding: 3rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        
+        .loading-standings i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .league-tabs {
+                padding: 0.5rem;
+            }
+            
+            .league-tab {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .standings-table th,
+            .standings-table td {
+                padding: 0.6rem 0.4rem;
+                font-size: 0.9rem;
+            }
+            
+            .team-logo-small {
+                width: 20px;
+                height: 20px;
+            }
+            
+            .form-dot {
+                width: 6px;
+                height: 6px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .legend-items {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .standings-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- === Loading Screen === -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="ball"></div>
+            <div class="ball"></div>
+            <div class="ball"></div>
+            <div class="logo-loader">90+</div>
+        </div>
+    </div>
+
+    <!-- === Header === -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <!-- Logo Area -->
+                <div class="logo-area">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <span class="ninety">90</span>
+                            <span class="plus">+</span>
+                        </div>
+                        <div class="logo-text">
+                            <span class="main-text">90+ كورة</span>
+                            <span class="sub-text">كل ما تحتاجه في عالم كرة القدم</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Main Navigation -->
+                <nav class="main-nav">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i> 
+                            <span data-translate="navigation.home">الرئيسية</span>
+                        </a></li>
+                        <li><a href="matches.html" class="nav-link">
+                            <i class="fas fa-futbol"></i> 
+                            <span data-translate="navigation.matches">المباريات</span>
+                        </a></li>
+                        <li><a href="standings.html" class="nav-link active">
+                            <i class="fas fa-table"></i> 
+                            <span data-translate="navigation.standings">الترتيب</span>
+                        </a></li>
+                        <li><a href="leagues.html" class="nav-link">
+                            <i class="fas fa-trophy"></i> 
+                            <span data-translate="navigation.leagues">البطولات</span>
+                        </a></li>
+                        <li><a href="teams.html" class="nav-link">
+                            <i class="fas fa-users"></i> 
+                            <span data-translate="navigation.teams">الفرق</span>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <button class="lang-btn" id="lang-toggle">
+                            <i class="fas fa-globe"></i>
+                            <span data-translate="language.arabic">العربية</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="lang-dropdown" id="lang-dropdown">
+                            <a href="#" data-lang="ar">🇸🇦 العربية</a>
+                            <a href="#" data-lang="en">🇺🇸 English</a>
+                            <a href="#" data-lang="es">🇪🇸 Español</a>
+                            <a href="#" data-lang="fr">🇫🇷 Français</a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- === Mobile Menu === -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo-mobile">
+                <span class="ninety">90</span>
+                <span class="plus">+</span>
+            </div>
+            <button class="close-menu" id="close-menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">
+                <i class="fas fa-home"></i> 
+                <span data-translate="navigation.home">الرئيسية</span>
+            </a>
+            <a href="matches.html" class="mobile-nav-link">
+                <i class="fas fa-futbol"></i> 
+                <span data-translate="navigation.matches">المباريات</span>
+            </a>
+            <a href="standings.html" class="mobile-nav-link active">
+                <i class="fas fa-table"></i> 
+                <span data-translate="navigation.standings">الترتيب</span>
+            </a>
+            <a href="leagues.html" class="mobile-nav-link">
+                <i class="fas fa-trophy"></i> 
+                <span data-translate="navigation.leagues">البطولات</span>
+            </a>
+            <a href="teams.html" class="mobile-nav-link">
+                <i class="fas fa-users"></i> 
+                <span data-translate="navigation.teams">الفرق</span>
+            </a>
+        </nav>
+        
+        <div class="mobile-actions">
+            <div class="mobile-lang">
+                <select id="mobile-lang-select">
+                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="en">🇺🇸 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- === Page Header === -->
+    <section class="standings-page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title">
+                    <i class="fas fa-table"></i>
+                    <span data-translate="navigation.standings">جدول الترتيب</span>
+                </h1>
+                <p class="page-description">
+                    تابع ترتيب الفرق في جميع دوريات كرة القدم العالمية والعربية. تحديثات فورية وبيانات شاملة
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Main Content === -->
+    <main class="main-content">
+        <div class="container">
+            <!-- === League Tabs === -->
+            <div class="league-tabs" id="league-tabs">
+                <!-- Tabs will be loaded dynamically -->
+                <div class="league-tab active" data-league="premier-league">
+                    <img src="images/leagues/premier-league.png" alt="الدوري الإنجليزي" class="league-tab-logo">
+                    <span>الدوري الإنجليزي</span>
+                </div>
+                <div class="league-tab" data-league="la-liga">
+                    <img src="images/leagues/la-liga.png" alt="الدوري الإسباني" class="league-tab-logo">
+                    <span>الدوري الإسباني</span>
+                </div>
+                <div class="league-tab" data-league="serie-a">
+                    <img src="images/leagues/serie-a.png" alt="الدوري الإيطالي" class="league-tab-logo">
+                    <span>الدوري الإيطالي</span>
+                </div>
+                <div class="league-tab" data-league="bundesliga">
+                    <img src="images/leagues/bundesliga.png" alt="الدوري الألماني" class="league-tab-logo">
+                    <span>الدوري الألماني</span>
+                </div>
+                <div class="league-tab" data-league="ligue-1">
+                    <img src="images/leagues/ligue-1.png" alt="الدوري الفرنسي" class="league-tab-logo">
+                    <span>الدوري الفرنسي</span>
+                </div>
+                <div class="league-tab" data-league="egyptian-premier">
+                    <img src="images/leagues/egyptian-premier.png" alt="الدوري المصري" class="league-tab-logo">
+                    <span>الدوري المصري</span>
+                </div>
+                <div class="league-tab" data-league="champions-league">
+                    <img src="images/leagues/champions-league.png" alt="دوري الأبطال" class="league-tab-logo">
+                    <span>دوري الأبطال</span>
+                </div>
+            </div>
+
+            <!-- === Season Selector === -->
+            <div class="season-selector">
+                <label for="season-select">
+                    <i class="far fa-calendar"></i>
+                    <span data-translate="standings.season">الموسم</span>
+                </label>
+                <select id="season-select">
+                    <option value="2023-2024">2023-2024</option>
+                    <option value="2022-2023">2022-2023</option>
+                    <option value="2021-2022">2021-2022</option>
+                </select>
+            </div>
+
+            <!-- === Standings Legend === -->
+            <div class="standings-legend">
+                <div class="legend-title">
+                    <i class="fas fa-info-circle"></i>
+                    <span data-translate="standings.legend">دلالات الألوان</span>
+                </div>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="legend-color legend-champions-league"></div>
+                        <span data-translate="standings.champions_league">دوري الأبطال</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-europa-league"></div>
+                        <span data-translate="standings.europa_league">الدوري الأوروبي</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-conference-league"></div>
+                        <span data-translate="standings.conference_league">دوري المؤتمر</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-relegation"></div>
+                        <span data-translate="standings.relegation">هبوط</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- === Standings Statistics === -->
+            <div class="standings-stats" id="standings-stats">
+                <!-- Stats will be loaded dynamically -->
+            </div>
+
+            <!-- === Standings Table Container === -->
+            <div class="standings-table-container">
+                <!-- Loading State -->
+                <div class="loading-standings" id="loading-standings">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p data-translate="standings.loading">جاري تحميل جدول الترتيب...</p>
+                </div>
+                
+                <!-- Standings Table -->
+                <table class="standings-table" id="standings-table">
+                    <thead>
+                        <tr>
+                            <th class="position-cell">#</th>
+                            <th class="team" data-translate="standings.team">الفريق</th>
+                            <th data-translate="standings.played">لعب</th>
+                            <th data-translate="standings.won">فاز</th>
+                            <th data-translate="standings.drawn">تعادل</th>
+                            <th data-translate="standings.lost">خسر</th>
+                            <th data-translate="standings.goals_for">له</th>
+                            <th data-translate="standings.goals_against">عليه</th>
+                            <th data-translate="standings.goal_difference">فارق</th>
+                            <th class="points-cell" data-translate="standings.points">نقاط</th>
+                            <th data-translate="standings.form">الشكل</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standings-body">
+                        <!-- Standings data will be loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- === Last Updated === -->
+            <div class="last-updated">
+                <p>
+                    <i class="far fa-clock"></i>
+                    <span data-translate="standings.last_updated">آخر تحديث:</span>
+                    <span id="last-updated-time">--:--</span>
+                </p>
+            </div>
+
+            <!-- === League Information === -->
+            <div class="league-info-section" id="league-info">
+                <!-- League info will be loaded dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- === Footer === -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Logo & Description -->
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon small">
+                            <span class="ninety">90</span>
+                            <span class="plus">+</span>
+                        </div>
+                        <div class="footer-brand">
+                            <h3>90+ كورة</h3>
+                            <p data-translate="site.tagline">منصة كرة القدم الشاملة</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        نقدم لك كل ما تحتاجه لمتابعة عالم كرة القدم: نتائج مباشرة، مواعيد مباريات، جداول ترتيب، وأخبار حصرية
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://t.me/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4 data-translate="footer.quick_links">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="navigation.home">الرئيسية</span>
+                        </a></li>
+                        <li><a href="matches.html">
+                            <i class="fas fa-futbol"></i>
+                            <span data-translate="navigation.matches">المباريات</span>
+                        </a></li>
+                        <li><a href="standings.html">
+                            <i class="fas fa-table"></i>
+                            <span data-translate="navigation.standings">الترتيب</span>
+                        </a></li>
+                        <li><a href="leagues.html">
+                            <i class="fas fa-trophy"></i>
+                            <span data-translate="navigation.leagues">البطولات</span>
+                        </a></li>
+                        <li><a href="teams.html">
+                            <i class="fas fa-users"></i>
+                            <span data-translate="navigation.teams">الفرق</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Popular Leagues -->
+                <div class="footer-col">
+                    <h4 data-translate="footer.popular_leagues">الدوريات الشعبية</h4>
+                    <ul class="footer-links">
+                        <li><a href="league-details.html?id=premier-league">
+                            <i class="fas fa-futbol"></i>
+                            الدوري الإنجليزي
+                        </a></li>
+                        <li><a href="league-details.html?id=la-liga">
+                            <i class="fas fa-futbol"></i>
+                            الدوري الإسباني
+                        </a></li>
+                        <li><a href="league-details.html?id=serie-a">
+                            <i class="fas fa-futbol"></i>
+                            الدوري الإيطالي
+                        </a></li>
+                        <li><a href="league-details.html?id=bundesliga">
+                            <i class="fas fa-futbol"></i>
+                            الدوري الألماني
+                        </a></li>
+                        <li><a href="league-details.html?id=ligue-1">
+                            <i class="fas fa-futbol"></i>
+                            الدوري الفرنسي
+                        </a></li>
+                        <li><a href="league-details.html?id=egyptian-premier">
+                            <i class="fas fa-futbol"></i>
+                            الدوري المصري
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Newsletter -->
+                <div class="footer-col">
+                    <h4 data-translate="footer.contact_us">اتصل بنا</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> info@90plus.com</p>
+                        <p><i class="fas fa-phone"></i> +20 100 000 0000</p>
+                    </div>
+                    
+                    <div class="newsletter">
+                        <h5 data-translate="footer.newsletter">النشرة الإخبارية</h5>
+                        <p data-translate="footer.newsletter_description">اشترك ليصلك كل جديد</p>
+                        <form class="newsletter-form" id="newsletter-form">
+                            <input type="email" placeholder="بريدك الإلكتروني" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2024 <strong>90+ كورة</strong>. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="footer-links-bottom">
+                    <a href="privacy.html" data-translate="footer.privacy">سياسة الخصوصية</a>
+                    <a href="terms.html" data-translate="footer.terms">شروط الاستخدام</a>
+                    <a href="sitemap.xml" data-translate="footer.sitemap">خريطة الموقع</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- === Notifications Panel === -->
+    <div class="notifications-panel" id="notifications-panel">
+        <div class="notifications-header">
+            <h4 data-translate="notifications.title">الإشعارات</h4>
+            <button class="close-notifications" id="close-notifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notifications-list">
+            <!-- الإشعارات تُحمل ديناميكياً -->
+        </div>
+    </div>
+
+    <!-- === JavaScript Files === -->
+    <script src="main.js"></script>
+    <script src="standings.js"></script>
+    <script src="translations.js"></script>
+    
+    <!-- === Standings Page Specific Script === -->
+    <script>
+        // تهيئة صفحة الترتيب
+        class StandingsPage {
+            constructor() {
+                this.currentLeague = 'premier-league';
+                this.currentSeason = '2023-2024';
+                this.init();
+            }
+            
+            init() {
+                this.setupEventListeners();
+                this.loadStandings();
+                this.setupLeagueTabs();
+                this.updateLastUpdatedTime();
+            }
+            
+            setupEventListeners() {
+                // تغيير الموسم
+                document.getElementById('season-select')?.addEventListener('change', (e) => {
+                    this.currentSeason = e.target.value;
+                    this.loadStandings();
+                });
+                
+                // النشرة الإخبارية
+                document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.subscribeNewsletter(e.target);
+                });
+                
+                // تحديث يدوي
+                const refreshBtn = document.createElement('button');
+                refreshBtn.className = 'action-btn small';
+                refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> تحديث';
+                refreshBtn.addEventListener('click', () => {
+                    this.loadStandings();
+                });
+                
+                // إضافة زر التحديث إذا كان هناك عنصر مناسب
+                const seasonSelector = document.querySelector('.season-selector');
+                if (seasonSelector) {
+                    seasonSelector.appendChild(refreshBtn);
+                }
+            }
+            
+            setupLeagueTabs() {
+                const tabs = document.querySelectorAll('.league-tab');
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        // إزالة النشاط من جميع التبويبات
+                        tabs.forEach(t => t.classList.remove('active'));
+                        // إضافة النشاط للتبويب المحدد
+                        tab.classList.add('active');
+                        
+                        // تحديث الدوري الحالي
+                        this.currentLeague = tab.dataset.league;
+                        this.loadStandings();
+                    });
+                });
+            }
+            
+            async loadStandings() {
+                const loadingElement = document.getElementById('loading-standings');
+                const standingsBody = document.getElementById('standings-body');
+                
+                if (loadingElement) loadingElement.style.display = 'block';
+                if (standingsBody) standingsBody.innerHTML = '';
+                
+                try {
+                    // محاكاة طلب API
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    
+                    const standingsData = this.getSampleStandings();
+                    
+                    if (loadingElement) loadingElement.style.display = 'none';
+                    
+                    this.renderStandings(standingsData);
+                    this.updateStats(standingsData);
+                    this.renderLeagueInfo();
+                    this.updateLastUpdatedTime();
+                    
+                } catch (error) {
+                    console.error('Failed to load standings:', error);
+                    this.showError('فشل في تحميل جدول الترتيب');
+                }
+            }
+            
+            getSampleStandings() {
+                // بيانات تجريبية للدوري الإنجليزي
+                return [
+                    { position: 1, team: 'مانشستر سيتي', played: 20, won: 15, drawn: 3, lost: 2, gf: 52, ga: 18, gd: 34, points: 48, form: ['W', 'W', 'W', 'W', 'D'] },
+                    { position: 2, team: 'ليفربول', played: 20, won: 14, drawn: 4, lost: 2, gf: 48, ga: 20, gd: 28, points: 46, form: ['W', 'W', 'D', 'L', 'W'] },
+                    { position: 3, team: 'آرسنال', played: 20, won: 13, drawn: 5, lost: 2, gf: 45, ga: 22, gd: 23, points: 44, form: ['L', 'D', 'W', 'W', 'W'] },
+                    { position: 4, team: 'تشيلسي', played: 20, won: 12, drawn: 6, lost: 2, gf: 40, ga: 25, gd: 15, points: 42, form: ['W', 'W', 'D', 'W', 'W'] },
+                    { position: 5, team: 'توتنهام', played: 20, won: 11, drawn: 5, lost: 4, gf: 38, ga: 28, gd: 10, points: 38, form: ['L', 'L', 'W', 'D', 'W'] },
+                    { position: 6, team: 'مانشستر يونايتد', played: 20, won: 10, drawn: 6, lost: 4, gf: 35, ga: 30, gd: 5, points: 36, form: ['W', 'W', 'L', 'D', 'W'] },
+                    { position: 7, team: 'نيوكاسل', played: 20, won: 9, drawn: 7, lost: 4, gf: 32, ga: 25, gd: 7, points: 34, form: ['W', 'D', 'L', 'W', 'D'] },
+                    { position: 8, team: 'وست هام', played: 20, won: 8, drawn: 8, lost: 4, gf: 30, ga: 28, gd: 2, points: 32, form: ['D', 'W', 'D', 'L', 'W'] },
+                    { position: 9, team: 'أستون فيلا', played: 20, won: 8, drawn: 6, lost: 6, gf: 28, ga: 27, gd: 1, points: 30, form: ['L', 'W', 'D', 'W', 'L'] },
+                    { position: 10, team: 'برايتون', played: 20, won: 7, drawn: 8, lost: 5, gf: 25, ga: 24, gd: 1, points: 29, form: ['D', 'L', 'W', 'D', 'W'] },
+                    { position: 11, team: 'وولفرهامبتون', played: 20, won: 7, drawn: 7, lost: 6, gf: 23, ga: 25, gd: -2, points: 28, form: ['W', 'L', 'D', 'W', 'L'] },
+                    { position: 12, team: 'بورنموث', played: 20, won: 6, drawn: 8, lost: 6, gf: 22, ga: 26, gd: -4, points: 26, form: ['D', 'W', 'L', 'D', 'L'] },
+                    { position: 13, team: 'فولهام', played: 20, won: 6, drawn: 7, lost: 7, gf: 20, ga: 28, gd: -8, points: 25, form: ['L', 'D', 'W', 'L', 'D'] },
+                    { position: 14, team: 'برينتفورد', played: 20, won: 5, drawn: 8, lost: 7, gf: 18, ga: 30, gd: -12, points: 23, form: ['D', 'L', 'D', 'W', 'L'] },
+                    { position: 15, team: 'كريستال بالاس', played: 20, won: 4, drawn: 9, lost: 7, gf: 15, ga: 32, gd: -17, points: 21, form: ['L', 'D', 'D', 'L', 'W'] },
+                    { position: 16, team: 'نوتنجهام فورست', played: 20, won: 4, drawn: 7, lost: 9, gf: 14, ga: 35, gd: -21, points: 19, form: ['L', 'W', 'D', 'L', 'D'] },
+                    { position: 17, team: 'إيفرتون', played: 20, won: 3, drawn: 9, lost: 8, gf: 12, ga: 38, gd: -26, points: 18, form: ['D', 'L', 'D', 'W', 'L'] },
+                    { position: 18, team: 'لوتون تاون', played: 20, won: 3, drawn: 6, lost: 11, gf: 10, ga: 40, gd: -30, points: 15, form: ['L', 'D', 'L', 'L', 'W'] },
+                    { position: 19, team: 'شيفيلد يونايتد', played: 20, won: 2, drawn: 5, lost: 13, gf: 8, ga: 45, gd: -37, points: 11, form: ['L', 'L', 'D', 'L', 'L'] },
+                    { position: 20, team: 'بيرنلي', played: 20, won: 1, drawn: 4, lost: 15, gf: 5, ga: 50, gd: -45, points: 7, form: ['L', 'L', 'L', 'D', 'L'] }
+                ];
+            }
+            
+            renderStandings(standingsData) {
+                const standingsBody = document.getElementById('standings-body');
+                if (!standingsBody) return;
+                
+                standingsBody.innerHTML = standingsData.map(team => this.createStandingsRow(team)).join('');
+            }
+            
+            createStandingsRow(team) {
+                // تحديد فئة الصف بناءً على المركز
+                let rowClass = '';
+                if (team.position <= 4) {
+                    rowClass = 'champions-league-row';
+                } else if (team.position <= 6) {
+                    rowClass = 'europa-league-row';
+                } else if (team.position === 7) {
+                    rowClass = 'conference-league-row';
+                } else if (team.position >= 18) {
+                    rowClass = 'relegation-row';
+                }
+                
+                return `
+                    <tr class="${rowClass}">
+                        <td class="position-cell">${team.position}</td>
+                        <td class="team-cell">
+                            <img src="images/teams/${this.getTeamLogo(team.team)}" alt="${team.team}" class="team-logo-small">
+                            <span class="team-name">${team.team}</span>
+                        </td>
+                        <td>${team.played}</td>
+                        <td>${team.won}</td>
+                        <td>${team.drawn}</td>
+                        <td>${team.lost}</td>
+                        <td>${team.gf}</td>
+                        <td>${team.ga}</td>
+                        <td>${team.gd}</td>
+                        <td class="points-cell">${team.points}</td>
+                        <td>
+                            <div class="team-form">
+                                ${team.form.map(result => 
+                                    `<div class="form-dot form-${this.getFormClass(result)}"></div>`
+                                ).join('')}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+            
+            getTeamLogo(teamName) {
+                const logoMap = {
+                    'مانشستر سيتي': 'man-city.png',
+                    'ليفربول': 'liverpool.png',
+                    'آرسنال': 'arsenal.png',
+                    'تشيلسي': 'chelsea.png',
+                    'توتنهام': 'tottenham.png',
+                    'مانشستر يونايتد': 'man-united.png',
+                    'نيوكاسل': 'newcastle.png',
+                    'وست هام': 'west-ham.png',
+                    'أستون فيلا': 'aston-villa.png',
+                    'برايتون': 'brighton.png',
+                    'وولفرهامبتون': 'wolves.png',
+                    'بورنموث': 'bournemouth.png',
+                    'فولهام': 'fulham.png',
+                    'برينتفورد': 'brentford.png',
+                    'كريستال بالاس': 'crystal-palace.png',
+                    'نوتنجهام فورست': 'nottingham.png',
+                    'إيفرتون': 'everton.png',
+                    'لوتون تاون': 'luton.png',
+                    'شيفيلد يونايتد': 'sheffield.png',
+                    'بيرنلي': 'burnley.png'
+                };
+                
+                return logoMap[teamName] || 'default.png';
+            }
+            
+            getFormClass(result) {
+                const formMap = {
+                    'W': 'win',
+                    'D': 'draw',
+                    'L': 'loss'
+                };
+                return formMap[result] || 'draw';
+            }
+            
+            updateStats(standingsData) {
+                const statsContainer = document.getElementById('standings-stats');
+                if (!statsContainer) return;
+                
+                // حساب الإحصائيات
+                const totalTeams = standingsData.length;
+                const totalMatches = standingsData.reduce((sum, team) => sum + team.played, 0);
+                const totalGoals = standingsData.reduce((sum, team) => sum + team.gf, 0);
+                const avgGoals = (totalGoals / totalMatches).toFixed(2);
+                const leaderPoints = standingsData[0]?.points || 0;
+                const bottomPoints = standingsData[standingsData.length - 1]?.points || 0;
+                const pointsDifference = leaderPoints - bottomPoints;
+                
+                statsContainer.innerHTML = `
+                    <div class="stat-item">
+                        <h4>عدد الفرق</h4>
+                        <div class="stat-value">${totalTeams}</div>
+                    </div>
+                    <div class="stat-item">
+                        <h4>إجمالي المباريات</h4>
+                        <div class="stat-value">${totalMatches}</div>
+                    </div>
+                    <div class="stat-item">
+                        <h4>متوسط الأهداف للمباراة</h4>
+                        <div class="stat-value">${avgGoals}</div>
+                    </div>
+                    <div class="stat-item">
+                        <h4>فارق النقاط بين الأول والأخير</h4>
+                        <div class="stat-value">${pointsDifference}</div>
+                    </div>
+                `;
+            }
+            
+            renderLeagueInfo() {
+                const leagueInfoContainer = document.getElementById('league-info');
+                if (!leagueInfoContainer) return;
+                
+                const leagueInfo = this.getLeagueInfo(this.currentLeague);
+                
+                leagueInfoContainer.innerHTML = `
+                    <div class="league-details">
+                        <h3><i class="fas fa-info-circle"></i> معلومات عن ${leagueInfo.name}</h3>
+                        <div class="league-details-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">البلد:</span>
+                                <span class="detail-value">${leagueInfo.country}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">عدد الفرق:</span>
+                                <span class="detail-value">${leagueInfo.teams}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">الموسم الحالي:</span>
+                                <span class="detail-value">${this.currentSeason}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">البطل الحالي:</span>
+                                <span class="detail-value">${leagueInfo.champion}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">أكثر الأندية تتويجاً:</span>
+                                <span class="detail-value">${leagueInfo.mostTitles}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">الهداف التاريخي:</span>
+                                <span class="detail-value">${leagueInfo.topScorer}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            getLeagueInfo(leagueId) {
+                const leaguesInfo = {
+                    'premier-league': {
+                        name: 'الدوري الإنجليزي الممتاز',
+                        country: 'إنجلترا',
+                        teams: 20,
+                        champion: 'مانشستر سيتي',
+                        mostTitles: 'مانشستر يونايتد (20 لقب)',
+                        topScorer: 'ألان شيرر (260 هدف)'
+                    },
+                    'la-liga': {
+                        name: 'الدوري الإسباني',
+                        country: 'إسبانيا',
+                        teams: 20,
+                        champion: 'برشلونة',
+                        mostTitles: 'ريال مدريد (35 لقب)',
+                        topScorer: 'ليونيل ميسي (474 هدف)'
+                    },
+                    'serie-a': {
+                        name: 'الدوري الإيطالي',
+                        country: 'إيطاليا',
+                        teams: 20,
+                        champion: 'نابولي',
+                        mostTitles: 'يوفنتوس (36 لقب)',
+                        topScorer: 'سيلفيو بيولا (274 هدف)'
+                    },
+                    'bundesliga': {
+                        name: 'الدوري الألماني',
+                        country: 'ألمانيا',
+                        teams: 18,
+                        champion: 'بايرن ميونخ',
+                        mostTitles: 'بايرن ميونخ (32 لقب)',
+                        topScorer: 'غيرد مولر (365 هدف)'
+                    },
+                    'ligue-1': {
+                        name: 'الدوري الفرنسي',
+                        country: 'فرنسا',
+                        teams: 18,
+                        champion: 'باريس سان جيرمان',
+                        mostTitles: 'سانت إتيان (10 ألقاب)',
+                        topScorer: 'ديليو أونيس (299 هدف)'
+                    },
+                    'egyptian-premier': {
+                        name: 'الدوري المصري',
+                        country: 'مصر',
+                        teams: 18,
+                        champion: 'الأهلي',
+                        mostTitles: 'الأهلي (43 لقب)',
+                        topScorer: 'حسين الشحات (173 هدف)'
+                    }
+                };
+                
+                return leaguesInfo[leagueId] || leaguesInfo['premier-league'];
+            }
+            
+            updateLastUpdatedTime() {
+                const lastUpdatedElement = document.getElementById('last-updated-time');
+                if (lastUpdatedElement) {
+                    const now = new Date();
+                    lastUpdatedElement.textContent = now.toLocaleTimeString('ar-EG', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                }
+            }
+            
+            subscribeNewsletter(form) {
+                const emailInput = form.querySelector('input[type="email"]');
+                const email = emailInput.value.trim();
+                
+                if (!this.isValidEmail(email)) {
+                    this.showNotification('يرجى إدخال بريد إلكتروني صحيح', 'error');
+                    return;
+                }
+                
+                // محاكاة الإرسال
+                emailInput.disabled = true;
+                form.querySelector('button').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                
+                setTimeout(() => {
+                    this.showNotification('شكراً على اشتراكك في النشرة الإخبارية!', 'success');
+                    form.reset();
+                    emailInput.disabled = false;
+                    form.querySelector('button').innerHTML = '<i class="fas fa-paper-plane"></i>';
+                }, 1500);
+            }
+            
+            isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            showNotification(message, type = 'info') {
+                // تنفيذ بسيط للإشعارات
+                alert(`${type.toUpperCase()}: ${message}`);
+            }
+            
+            showError(message) {
+                this.showNotification(message, 'error');
+            }
+        }
+        
+        // تهيئة الصفحة عند تحميل DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            window.standingsPage = new StandingsPage();
+        });
+    </script>
+</body>
+</html>

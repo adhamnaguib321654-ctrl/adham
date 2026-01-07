@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- === Meta Tags === -->
+    <title>المباريات - 90+ كورة | مواعيد ونتائج مباريات كرة القدم المباشرة</title>
+    <meta name="description" content="تابع مواعيد ونتائج مباريات كرة القدم المباشرة من كل الدوريات العالمية والعربية - تحديث مباشر - 90+ كورة">
+    <meta name="keywords" content="مباريات اليوم, نتائج مباشرة, مواعيد المباريات, كرة قدم مباشر, مباريات مباشرة, نتائج المباريات">
+    <meta name="author" content="90+ كورة">
+    
+    <!-- === Open Graph === -->
+    <meta property="og:title" content="المباريات - 90+ كورة">
+    <meta property="og:description" content="مباريات كرة القدم المباشرة والنتائج الفورية">
+    <meta property="og:image" content="https://90plus.com/images/matches-og.jpg">
+    <meta property="og:url" content="https://90plus.com/matches.html">
+    
+    <!-- === Twitter Cards === -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="المباريات - 90+ كورة">
+    
+    <!-- === Structured Data === -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "المباريات - 90+ كورة",
+        "description": "صفحة المباريات والنتائج المباشرة"
+    }
+    </script>
+    
+    <!-- === CSS Files === -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    
+    <!-- === Fonts & Icons === -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- === Favicon === -->
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+    
+    <style>
+        /* Matches Page Specific Styles */
+        .matches-page-header {
+            background: linear-gradient(135deg, 
+                rgba(0, 168, 89, 0.1), 
+                rgba(59, 130, 246, 0.05));
+            padding: 2rem 0;
+            border-bottom: 2px solid var(--primary-green);
+            margin-bottom: 1rem;
+        }
+        
+        /* Date Navigation */
+        .date-navigation {
+            background: var(--dark-gray);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0 2rem;
+            border: 1px solid var(--gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .date-display {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+        
+        .date-nav-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .date-btn {
+            padding: 0.5rem 1rem;
+            background: var(--gray);
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .date-btn:hover {
+            background: var(--light-gray);
+            border-color: var(--primary-green);
+        }
+        
+        .date-btn.active {
+            background: var(--primary-green);
+            color: var(--white);
+            border-color: var(--primary-green);
+        }
+        
+        /* Quick Date Selection */
+        .quick-date-selection {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .quick-date-btn {
+            padding: 0.5rem 1rem;
+            background: var(--black);
+            border: 1px solid var(--gray);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .quick-date-btn:hover,
+        .quick-date-btn.active {
+            background: var(--primary-green);
+            color: var(--white);
+            border-color: var(--primary-green);
+        }
+        
+        /* Live Matches Counter */
+        .live-matches-counter {
+            background: var(--live-red);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        /* Match Filters */
+        .matches-filters {
+            background: var(--dark-gray);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--gray);
+        }
+        
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab {
+            padding: 0.8rem 1.5rem;
+            background: var(--gray);
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .filter-tab:hover {
+            background: var(--light-gray);
+            border-color: var(--primary-green);
+        }
+        
+        .filter-tab.active {
+            background: var(--primary-green);
+            color: var(--white);
+            border-color: var(--primary-green);
+        }
+        
+        .filter-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .filter-group label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-group select {
+            padding: 0.8rem;
+            background: var(--black);
+            border: 1px solid var(--gray);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .search-box-matches {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .search-box-matches input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            background: var(--black);
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+        
+        .search-box-matches i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        /* Matches Grid */
+        .matches-grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Match Card Enhanced */
+        .match-card {
+            background: var(--dark-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .match-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+            box-shadow: 0 10px 20px rgba(0, 168, 89, 0.1);
+        }
+        
+        .match-card.live {
+            border-color: var(--live-red);
+        }
+        
+        .match-card.live:hover {
+            border-color: var(--live-red);
+            box-shadow: 0 10px 20px rgba(255, 59, 48, 0.1);
+        }
+        
+        .match-card.live::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--live-red);
+            animation: pulse 2s infinite;
+        }
+        
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .match-league {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .league-logo {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        
+        .league-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+        
+        .match-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .live-badge {
+            background: rgba(255, 59, 48, 0.1);
+            color: var(--live-red);
+            border: 1px solid rgba(255, 59, 48, 0.3);
+        }
+        
+        .finished-badge {
+            background: rgba(0, 168, 89, 0.1);
+            color: var(--primary-green);
+            border: 1px solid rgba(0, 168, 89, 0.3);
+        }
+        
+        .upcoming-badge {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--upcoming-blue);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .match-minute {
+            font-weight: bold;
+            color: var(--live-red);
+            font-size: 0.9rem;
+        }
+        
+        .match-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+        }
+        
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .home-team {
+            align-items: flex-start;
+        }
+        
+        .away-team {
+            align-items: flex-end;
+        }
+        
+        .team-logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-name {
+            font-weight: 600;
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+        
+        .match-score {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem;
+            min-width: 100px;
+            justify-content: center;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--white);
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .score-divider {
+            font-size: 2rem;
+            color: var(--text-secondary);
+            margin: 0 0.25rem;
+        }
+        
+        .match-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--gray);
+            background: var(--black);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .match-info {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .match-time, .match-stadium {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .match-details-btn {
+            padding: 0.5rem 1rem;
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .match-details-btn:hover {
+            background: var(--dark-green);
+        }
+        
+        /* Matches List View */
+        .matches-list-view {
+            display: none;
+            margin-bottom: 2rem;
+        }
+        
+        .matches-list-view.active {
+            display: block;
+        }
+        
+        .matches-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--dark-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray);
+        }
+        
+        .matches-table thead {
+            background: var(--gray);
+        }
+        
+        .matches-table th {
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            color: var(--white);
+            border-bottom: 2px solid var(--primary-green);
+        }
+        
+        .matches-table tbody tr {
+            border-bottom: 1px solid var(--gray);
+            transition: background-color 0.3s ease;
+        }
+        
+        .matches-table tbody tr:hover {
+            background: var(--black);
+        }
+        
+        .matches-table td {
+            padding: 1rem;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .match-list-league {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        
+        .match-list-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .team-list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .team-list-name {
+            font-weight: 600;
+        }
+        
+        .team-list-logo {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        
+        .match-list-score {
+            font-weight: bold;
+            font-size: 1.2rem;
+            min-width: 60px;
+        }
+        
+        /* View Toggle */
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: auto;
+        }
+        
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray);
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .view-btn.active {
+            background: var(--primary-green);
+            color: var(--white);
+            border-color: var(--primary-green);
+        }
+        
+        /* No Matches Message */
+        .no-matches {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+            grid-column: 1 / -1;
+        }
+        
+        .no-matches i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .no-matches h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        /* Loading State */
+        .matches-loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+        
+        .matches-loading i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Live Updates Bar */
+        .live-updates-bar {
+            background: var(--live-red);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .live-updates-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .refresh-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: background 0.3s ease;
+        }
+        
+        .refresh-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark-gray);
+            border: 1px solid var(--gray);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover {
+            background: var(--gray);
+            border-color: var(--primary-green);
+        }
+        
+        .page-btn.active {
+            background: var(--primary-green);
+            color: var(--white);
+            border-color: var(--primary-green);
+        }
+        
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .matches-grid-view {
+                grid-template-columns: 1fr;
+            }
+            
+            .date-navigation {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+            
+            .filter-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .match-body {
+                padding: 1rem;
+            }
+            
+            .team-logo {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .score {
+                font-size: 1.8rem;
+            }
+            
+            .matches-table {
+                font-size: 0.9rem;
+            }
+            
+            .matches-table th,
+            .matches-table td {
+                padding: 0.8rem 0.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .filter-tabs {
+                justify-content: center;
+            }
+            
+            .filter-tab {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .team-name {
+                font-size: 1rem;
+            }
+            
+            .match-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+            
+            .match-info {
+                justify-content: center;
+            }
+            
+            .match-details-btn {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- === Loading Screen === -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="ball"></div>
+            <div class="ball"></div>
+            <div class="ball"></div>
+            <div class="logo-loader">90+</div>
+        </div>
+    </div>
+
+    <!-- === Header === -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <!-- Logo Area -->
+                <div class="logo-area">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <span class="ninety">90</span>
+                            <span class="plus">+</span>
+                        </div>
+                        <div class="logo-text">
+                            <span class="main-text">90+ كورة</span>
+                            <span class="sub-text">كل ما تحتاجه في عالم كرة القدم</span>
+                        </div>
+                    </a>
+                    
+                    <!-- Live Counter -->
+                    <div class="live-counter">
+                        <span class="live-dot"></span>
+                        <span class="live-text">مباشر الآن</span>
+                        <span class="live-number" id="live-count">3</span>
+                    </div>
+                </div>
+
+                <!-- Main Navigation -->
+                <nav class="main-nav">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i> 
+                            <span>الرئيسية</span>
+                        </a></li>
+                        <li><a href="matches.html" class="nav-link active">
+                            <i class="fas fa-futbol"></i> 
+                            <span>المباريات</span>
+                        </a></li>
+                        <li><a href="standings.html" class="nav-link">
+                            <i class="fas fa-table"></i> 
+                            <span>الترتيب</span>
+                        </a></li>
+                        <li><a href="leagues.html" class="nav-link">
+                            <i class="fas fa-trophy"></i> 
+                            <span>البطولات</span>
+                        </a></li>
+                        <li><a href="teams.html" class="nav-link">
+                            <i class="fas fa-users"></i> 
+                            <span>الفرق</span>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <button class="lang-btn" id="lang-toggle">
+                            <i class="fas fa-globe"></i>
+                            <span>العربية</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="lang-dropdown" id="lang-dropdown">
+                            <a href="#" data-lang="ar">🇸🇦 العربية</a>
+                            <a href="#" data-lang="en">🇺🇸 English</a>
+                            <a href="#" data-lang="es">🇪🇸 Español</a>
+                            <a href="#" data-lang="fr">🇫🇷 Français</a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- === Mobile Menu === -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo-mobile">
+                <span class="ninety">90</span>
+                <span class="plus">+</span>
+            </div>
+            <button class="close-menu" id="close-menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">
+                <i class="fas fa-home"></i> 
+                <span>الرئيسية</span>
+            </a>
+            <a href="matches.html" class="mobile-nav-link active">
+                <i class="fas fa-futbol"></i> 
+                <span>المباريات</span>
+            </a>
+            <a href="standings.html" class="mobile-nav-link">
+                <i class="fas fa-table"></i> 
+                <span>الترتيب</span>
+            </a>
+            <a href="leagues.html" class="mobile-nav-link">
+                <i class="fas fa-trophy"></i> 
+                <span>البطولات</span>
+            </a>
+            <a href="teams.html" class="mobile-nav-link">
+                <i class="fas fa-users"></i> 
+                <span>الفرق</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- === Page Header === -->
+    <section class="matches-page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title">
+                    <i class="fas fa-futbol"></i>
+                    <span>المباريات</span>
+                </h1>
+                <p class="page-description">
+                    تابع مواعيد ونتائج مباريات كرة القدم من كل الدوريات العالمية والعربية
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Main Content === -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Live Updates Bar -->
+            <div class="live-updates-bar" id="live-updates-bar">
+                <div class="live-updates-text">
+                    <i class="fas fa-sync-alt fa-spin"></i>
+                    <span>جاري تحديث النتائج المباشرة...</span>
+                    <span class="live-matches-counter" id="live-matches-count">
+                        <i class="fas fa-play-circle"></i>
+                        <span>3 مباريات مباشرة</span>
+                    </span>
+                </div>
+                <button class="refresh-btn" id="manual-refresh">
+                    <i class="fas fa-redo"></i>
+                    <span>تحديث</span>
+                </button>
+            </div>
+
+            <!-- Date Navigation -->
+            <div class="date-navigation">
+                <div class="date-nav-buttons">
+                    <button class="date-btn" id="prev-week">
+                        <i class="fas fa-chevron-right"></i>
+                        <span>أسبوع سابق</span>
+                    </button>
+                    <button class="date-btn" id="prev-day">
+                        <i class="fas fa-chevron-right"></i>
+                        <span>الأمس</span>
+                    </button>
+                    <button class="date-btn active" id="today">
+                        <i class="far fa-calendar-day"></i>
+                        <span>اليوم</span>
+                    </button>
+                    <button class="date-btn" id="next-day">
+                        <span>غداً</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="date-btn" id="next-week">
+                        <span>أسبوع تالي</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+                
+                <div class="date-display" id="current-date-display">
+                    السبت، 10 فبراير 2024
+                </div>
+                
+                <div class="quick-date-selection">
+                    <button class="quick-date-btn" data-offset="-3">قبل 3 أيام</button>
+                    <button class="quick-date-btn" data-offset="-2">قبل يومين</button>
+                    <button class="quick-date-btn" data-offset="-1">أمس</button>
+                    <button class="quick-date-btn active" data-offset="0">اليوم</button>
+                    <button class="quick-date-btn" data-offset="1">غداً</button>
+                    <button class="quick-date-btn" data-offset="2">بعد غد</button>
+                    <button class="quick-date-btn" data-offset="3">بعد 3 أيام</button>
+                </div>
+            </div>
+
+            <!-- Matches Filter -->
+            <div class="matches-filters">
+                <div class="filter-header">
+                    <h3>تصفية المباريات</h3>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">كل المباريات</button>
+                    <button class="filter-tab" data-filter="live">
+                        <i class="fas fa-play-circle"></i>
+                        <span>مباشر</span>
+                    </button>
+                    <button class="filter-tab" data-filter="upcoming">
+                        <i class="far fa-clock"></i>
+                        <span>قادمة</span>
+                    </button>
+                    <button class="filter-tab" data-filter="finished">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span>منتهية</span>
+                    </button>
+                    <button class="filter-tab" data-filter="favorites">
+                        <i class="far fa-star"></i>
+                        <span>المفضلة</span>
+                    </button>
+                </div>
+                
+                <div class="filter-options">
+                    <div class="filter-group">
+                        <label for="league-filter">
+                            <i class="fas fa-trophy"></i>
+                            <span>البطولة</span>
+                        </label>
+                        <select id="league-filter">
+                            <option value="all">كل البطولات</option>
+                            <option value="premier-league">الدوري الإنجليزي</option>
+                            <option value="la-liga">الدوري الإسباني</option>
+                            <option value="serie-a">الدوري الإيطالي</option>
+                            <option value="bundesliga">الدوري الألماني</option>
+                            <option value="ligue-1">الدوري الفرنسي</option>
+                            <option value="champions-league">دوري الأبطال</option>
+                            <option value="egyptian-premier">الدوري المصري</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="country-filter">
+                            <i class="fas fa-globe"></i>
+                            <span>البلد</span>
+                        </label>
+                        <select id="country-filter">
+                            <option value="all">كل الدول</option>
+                            <option value="egypt">مصر</option>
+                            <option value="england">إنجلترا</option>
+                            <option value="spain">إسبانيا</option>
+                            <option value="italy">إيطاليا</option>
+                            <option value="germany">ألمانيا</option>
+                            <option value="france">فرنسا</option>
+                            <option value="saudi-arabia">السعودية</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="time-filter">
+                            <i class="fas fa-clock"></i>
+                            <span>التوقيت</span>
+                        </label>
+                        <select id="time-filter">
+                            <option value="all">كل الأوقات</option>
+                            <option value="morning">الصباح (6ص - 12م)</option>
+                            <option value="afternoon">بعد الظهر (12م - 6م)</option>
+                            <option value="evening">المساء (6م - 12ص)</option>
+                            <option value="night">الليل (12ص - 6ص)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="importance-filter">
+                            <i class="fas fa-star"></i>
+                            <span>الأهمية</span>
+                        </label>
+                        <select id="importance-filter">
+                            <option value="all">كل المباريات</option>
+                            <option value="high">مهمة جداً</option>
+                            <option value="medium">مهمة</option>
+                            <option value="low">عادية</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="filter-actions">
+                    <div class="search-box-matches">
+                        <input type="text" id="match-search" placeholder="ابحث عن مباراة أو فريق...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button class="match-details-btn" id="clear-filters">
+                        <i class="fas fa-times"></i>
+                        <span>مسح الفلاتر</span>
+                    </button>
+                    <button class="match-details-btn" id="apply-filters">
+                        <i class="fas fa-filter"></i>
+                        <span>تطبيق الفلاتر</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Matches Grid View -->
+            <div class="matches-grid-view active" id="matches-grid-view">
+                <!-- Matches will be loaded here -->
+            </div>
+
+            <!-- Matches List View -->
+            <div class="matches-list-view" id="matches-list-view">
+                <table class="matches-table">
+                    <thead>
+                        <tr>
+                            <th>البطولة</th>
+                            <th>الفريقان</th>
+                            <th>النتيجة</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                            <th>خيارات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matches-list-body">
+                        <!-- Matches list will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Loading State -->
+            <div class="matches-loading" id="matches-loading" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>جاري تحميل المباريات...</p>
+            </div>
+
+            <!-- No Matches Message -->
+            <div class="no-matches" id="no-matches" style="display: none;">
+                <i class="far fa-futbol"></i>
+                <h3>لا توجد مباريات</h3>
+                <p>لا توجد مباريات متطابقة مع فلترات البحث المحددة</p>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="matches-pagination">
+                <!-- Pagination will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- === Footer === -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2024 <strong>90+ كورة</strong>. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="footer-links-bottom">
+                    <a href="privacy.html">سياسة الخصوصية</a>
+                    <a href="terms.html">شروط الاستخدام</a>
+                    <a href="sitemap.xml">خريطة الموقع</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- === JavaScript === -->
+    <script>
+        // Matches Page Script
+        class MatchesPage {
+            constructor() {
+                this.currentDate = new Date();
+                this.currentView = 'grid';
+                this.currentFilter = 'all';
+                this.currentPage = 1;
+                this.matchesPerPage = 12;
+                this.allMatches = [];
+                this.filteredMatches = [];
+                this.liveUpdateInterval = null;
+                this.init();
+            }
+            
+            init() {
+                this.setupDateNavigation();
+                this.setupViewToggle();
+                this.setupFilters();
+                this.setupEventListeners();
+                this.loadMatches();
+                this.startLiveUpdates();
+            }
+            
+            setupDateNavigation() {
+                // Date buttons
+                const dateButtons = ['prev-week', 'prev-day', 'today', 'next-day', 'next-week'];
+                dateButtons.forEach(id => {
+                    const btn = document.getElementById(id);
+                    if (btn) {
+                        btn.addEventListener('click', () => this.changeDate(id));
+                    }
+                });
+                
+                // Quick date buttons
+                document.querySelectorAll('.quick-date-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const offset = parseInt(e.currentTarget.dataset.offset);
+                        this.goToDateOffset(offset);
+                    });
+                });
+                
+                this.updateDateDisplay();
+            }
+            
+            changeDate(type) {
+                switch(type) {
+                    case 'prev-week':
+                        this.currentDate.setDate(this.currentDate.getDate() - 7);
+                        break;
+                    case 'prev-day':
+                        this.currentDate.setDate(this.currentDate.getDate() - 1);
+                        break;
+                    case 'today':
+                        this.currentDate = new Date();
+                        break;
+                    case 'next-day':
+                        this.currentDate.setDate(this.currentDate.getDate() + 1);
+                        break;
+                    case 'next-week':
+                        this.currentDate.setDate(this.currentDate.getDate() + 7);
+                        break;
+                }
+                
+                this.updateDateButtons();
+                this.updateDateDisplay();
+                this.loadMatches();
+            }
+            
+            goToDateOffset(offset) {
+                this.currentDate = new Date();
+                this.currentDate.setDate(this.currentDate.getDate() + offset);
+                this.updateDateButtons();
+                this.updateDateDisplay();
+                this.loadMatches();
+            }
+            
+            updateDateButtons() {
+                // Update quick date buttons
+                document.querySelectorAll('.quick-date-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Update main date buttons
+                document.querySelectorAll('.date-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                document.getElementById('today').classList.add('active');
+            }
+            
+            updateDateDisplay() {
+                const display = document.getElementById('current-date-display');
+                if (display) {
+                    const options = { 
+                        weekday: 'long', 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric' 
+                    };
+                    display.textContent = this.currentDate.toLocaleDateString('ar-EG', options);
+                }
+            }
+            
+            setupViewToggle() {
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const view = btn.dataset.view;
+                        this.changeView(view);
+                    });
+                });
+            }
+            
+            changeView(view) {
+                this.currentView = view;
+                
+                // Update view buttons
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.view === view) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Show/hide views
+                document.getElementById('matches-grid-view').classList.remove('active');
+                document.getElementById('matches-list-view').classList.remove('active');
+                
+                if (view === 'grid') {
+                    document.getElementById('matches-grid-view').classList.add('active');
+                } else {
+                    document.getElementById('matches-list-view').classList.add('active');
+                }
+                
+                this.renderMatches();
+            }
+            
+            setupFilters() {
+                // Filter tabs
+                document.querySelectorAll('.filter-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        const filter = e.currentTarget.dataset.filter;
+                        this.changeFilter(filter);
+                    });
+                });
+                
+                // Filter dropdowns
+                ['league-filter', 'country-filter', 'time-filter', 'importance-filter'].forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        element.addEventListener('change', () => this.applyFilters());
+                    }
+                });
+                
+                // Search
+                const searchInput = document.getElementById('match-search');
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        this.searchMatches(e.target.value);
+                    });
+                }
+                
+                // Clear filters
+                const clearBtn = document.getElementById('clear-filters');
+                if (clearBtn) {
+                    clearBtn.addEventListener('click', () => this.clearFilters());
+                }
+                
+                // Apply filters
+                const applyBtn = document.getElementById('apply-filters');
+                if (applyBtn) {
+                    applyBtn.addEventListener('click', () => this.applyFilters());
+                }
+            }
+            
+            changeFilter(filter) {
+                this.currentFilter = filter;
+                
+                // Update filter tabs
+                document.querySelectorAll('.filter-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                    if (tab.dataset.filter === filter) {
+                        tab.classList.add('active');
+                    }
+                });
+                
+                this.applyFilters();
+            }
+            
+            applyFilters() {
+                let filtered = [...this.allMatches];
+                
+                // Apply status filter
+                if (this.currentFilter !== 'all') {
+                    filtered = filtered.filter(match => {
+                        if (this.currentFilter === 'favorites') {
+                            // For favorites, check localStorage
+                            const favorites = JSON.parse(localStorage.getItem('favorite_matches') || '[]');
+                            return favorites.includes(match.id);
+                        }
+                        return match.status === this.currentFilter;
+                    });
+                }
+                
+                // Apply league filter
+                const leagueFilter = document.getElementById('league-filter').value;
+                if (leagueFilter !== 'all') {
+                    filtered = filtered.filter(match => match.leagueId === leagueFilter);
+                }
+                
+                // Apply country filter
+                const countryFilter = document.getElementById('country-filter').value;
+                if (countryFilter !== 'all') {
+                    filtered = filtered.filter(match => match.country === countryFilter);
+                }
+                
+                // Apply time filter
+                const timeFilter = document.getElementById('time-filter').value;
+                if (timeFilter !== 'all') {
+                    // You would implement time filtering logic here
+                }
+                
+                // Apply importance filter
+                const importanceFilter = document.getElementById('importance-filter').value;
+                if (importanceFilter !== 'all') {
+                    filtered = filtered.filter(match => match.importance === importanceFilter);
+                }
+                
+                this.filteredMatches = filtered;
+                this.currentPage = 1;
+                this.renderMatches();
+                this.updatePagination();
+            }
+            
+            searchMatches(query) {
+                if (!query.trim()) {
+                    this.applyFilters();
+                    return;
+                }
+                
+                const searchTerm = query.toLowerCase();
+                this.filteredMatches = this.allMatches.filter(match => 
+                    match.homeTeam.toLowerCase().includes(searchTerm) ||
+                    match.awayTeam.toLowerCase().includes(searchTerm) ||
+                    match.league.toLowerCase().includes(searchTerm)
+                );
+                
+                this.renderMatches();
+            }
+            
+            clearFilters() {
+                // Reset all filters
+                this.currentFilter = 'all';
+                
+                document.querySelectorAll('.filter-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                document.querySelector('.filter-tab[data-filter="all"]').classList.add('active');
+                
+                ['league-filter', 'country-filter', 'time-filter', 'importance-filter'].forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) element.value = 'all';
+                });
+                
+                document.getElementById('match-search').value = '';
+                
+                this.filteredMatches = [...this.allMatches];
+                this.currentPage = 1;
+                this.renderMatches();
+                this.updatePagination();
+            }
+            
+            async loadMatches() {
+                try {
+                    // Show loading
+                    this.showLoading(true);
+                    
+                    // Get matches for current date
+                    // In production, this would fetch from API
+                    // const response = await fetch(`/api/matches?date=${this.currentDate.toISOString()}`);
+                    // this.allMatches = await response.json();
+                    
+                    // For now, use sample data
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                    this.allMatches = this.getSampleMatches();
+                    this.filteredMatches = [...this.allMatches];
+                    
+                    this.renderMatches();
+                    this.updatePagination();
+                    this.updateLiveCounter();
+                    
+                } catch (error) {
+                    console.error('Failed to load matches:', error);
+                    this.showError('فشل في تحميل المباريات');
+                } finally {
+                    this.showLoading(false);
+                }
+            }
+            
+            getSampleMatches() {
+                // Generate sample matches for the current date
+                const matches = [];
+                const statuses = ['live', 'upcoming', 'finished'];
+                const leagues = [
+                    { id: 'premier-league', name: 'الدوري الإنجليزي', logo: 'images/leagues/premier-league.png' },
+                    { id: 'la-liga', name: 'الدوري الإسباني', logo: 'images/leagues/la-liga.png' },
+                    { id: 'serie-a', name: 'الدوري الإيطالي', logo: 'images/leagues/serie-a.png' },
+                    { id: 'bundesliga', name: 'الدوري الألماني', logo: 'images/leagues/bundesliga.png' },
+                    { id: 'egyptian-premier', name: 'الدوري المصري', logo: 'images/leagues/egyptian-premier.png' },
+                    { id: 'champions-league', name: 'دوري الأبطال', logo: 'images/leagues/champions-league.png' }
+                ];
+                
+                const teams = [
+                    { name: 'الأهلي', logo: 'images/teams/alahly.png', country: 'مصر' },
+                    { name: 'الزمالك', logo: 'images/teams/zamalek.png', country: 'مصر' },
+                    { name: 'مانشستر سيتي', logo: 'images/teams/man-city.png', country: 'إنجلترا' },
+                    { name: 'ليفربول', logo: 'images/teams/liverpool.png', country: 'إنجلترا' },
+                    { name: 'ريال مدريد', logo: 'images/teams/real-madrid.png', country: 'إسبانيا' },
+                    { name: 'برشلونة', logo: 'images/teams/barcelona.png', country: 'إسبانيا' },
+                    { name: 'يوفنتوس', logo: 'images/teams/juventus.png', country: 'إيطاليا' },
+                    { name: 'بايرن ميونخ', logo: 'images/teams/bayern.png', country: 'ألمانيا' }
+                ];
+                
+                // Generate 20 sample matches
+                for (let i = 1; i <= 20; i++) {
+                    const league = leagues[Math.floor(Math.random() * leagues.length)];
+                    const homeTeam = teams[Math.floor(Math.random() * teams.length)];
+                    const awayTeam = teams[Math.floor(Math.random() * teams.length)];
+                    const status = statuses[Math.floor(Math.random() * statuses.length)];
+                    
+                    matches.push({
+                        id: i,
+                        league: league.name,
+                        leagueId: league.id,
+                        leagueLogo: league.logo,
+                        homeTeam: homeTeam.name,
+                        awayTeam: awayTeam.name,
+                        homeLogo: homeTeam.logo,
+                        awayLogo: awayTeam.logo,
+                        homeScore: status === 'finished' ? Math.floor(Math.random() * 4) : 0,
+                        awayScore: status === 'finished' ? Math.floor(Math.random() * 3) : 0,
+                        status: status,
+                        minute: status === 'live' ? `${Math.floor(Math.random() * 90)}'` : '',
+                        matchTime: `${Math.floor(Math.random() * 24)}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`,
+                        stadium: status === 'live' ? 'الملعب' : 'الملعب',
+                        country: homeTeam.country,
+                        importance: ['high', 'medium', 'low'][Math.floor(Math.random() * 3)]
+                    });
+                }
+                
+                return matches;
+            }
+            
+            renderMatches() {
+                if (this.filteredMatches.length === 0) {
+                    this.showNoMatches();
+                    return;
+                }
+                
+                if (this.currentView === 'grid') {
+                    this.renderMatchesGrid();
+                } else {
+                    this.renderMatchesList();
+                }
+                
+                this.hideNoMatches();
+            }
+            
+            renderMatchesGrid() {
+                const container = document.getElementById('matches-grid-view');
+                if (!container) return;
+                
+                // Calculate pagination
+                const start = (this.currentPage - 1) * this.matchesPerPage;
+                const end = start + this.matchesPerPage;
+                const matchesToShow = this.filteredMatches.slice(start, end);
+                
+                container.innerHTML = matchesToShow.map(match => this.createMatchCard(match)).join('');
+                
+                // Add event listeners
+                this.setupMatchCardListeners();
+            }
+            
+            createMatchCard(match) {
+                const statusBadge = this.getStatusBadge(match.status, match.minute);
+                
+                return `
+                    <div class="match-card ${match.status}" data-match-id="${match.id}">
+                        <div class="match-header">
+                            <div class="match-league">
+                                <img src="${match.leagueLogo}" alt="${match.league}" class="league-logo">
+                                <span class="league-name">${match.league}</span>
+                            </div>
+                            <div class="match-status">
+                                ${statusBadge}
+                            </div>
+                        </div>
+                        
+                        <div class="match-body">
+                            <div class="team home-team">
+                                <img src="${match.homeLogo}" alt="${match.homeTeam}" class="team-logo">
+                                <span class="team-name">${match.homeTeam}</span>
+                            </div>
+                            
+                            <div class="match-score">
+                                <span class="score">${match.homeScore}</span>
+                                <span class="score-divider">-</span>
+                                <span class="score">${match.awayScore}</span>
+                            </div>
+                            
+                            <div class="team away-team">
+                                <img src="${match.awayLogo}" alt="${match.awayTeam}" class="team-logo">
+                                <span class="team-name">${match.awayTeam}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="match-footer">
+                            <div class="match-info">
+                                <span class="match-time">
+                                    <i class="far fa-clock"></i> ${match.matchTime}
+                                </span>
+                                <span class="match-stadium">
+                                    <i class="fas fa-stadium"></i> ${match.stadium}
+                                </span>
+                            </div>
+                            <a href="match-details.html?id=${match.id}" class="match-details-btn">
+                                <i class="fas fa-info-circle"></i> التفاصيل
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            getStatusBadge(status, minute) {
+                switch(status) {
+                    case 'live':
+                        return `
+                            <span class="status-badge live-badge">
+                                <i class="fas fa-circle"></i> مباشر
+                            </span>
+                            <span class="match-minute">${minute}</span>
+                        `;
+                    case 'finished':
+                        return `<span class="status-badge finished-badge">منتهية</span>`;
+                    case 'upcoming':
+                        return `<span class="status-badge upcoming-badge">قادمة</span>`;
+                    default:
+                        return `<span class="status-badge">${status}</span>`;
+                }
+            }
+            
+            renderMatchesList() {
+                const container = document.getElementById('matches-list-body');
+                if (!container) return;
+                
+                // Calculate pagination
+                const start = (this.currentPage - 1) * this.matchesPerPage;
+                const end = start + this.matchesPerPage;
+                const matchesToShow = this.filteredMatches.slice(start, end);
+                
+                container.innerHTML = matchesToShow.map(match => this.createMatchRow(match)).join('');
+            }
+            
+            createMatchRow(match) {
+                const statusText = this.getStatusText(match.status);
+                
+                return `
+                    <tr>
+                        <td>
+                            <div class="match-list-league">
+                                <img src="${match.leagueLogo}" alt="${match.league}" style="width: 20px; height: 20px;">
+                                <span>${match.league}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="match-list-teams">
+                                <div class="team-list-item">
+                                    <img src="${match.homeLogo}" alt="${match.homeTeam}" class="team-list-logo">
+                                    <span class="team-list-name">${match.homeTeam}</span>
+                                </div>
+                                <div class="match-list-score">${match.homeScore} - ${match.awayScore}</div>
+                                <div class="team-list-item">
+                                    <span class="team-list-name">${match.awayTeam}</span>
+                                    <img src="${match.awayLogo}" alt="${match.awayTeam}" class="team-list-logo">
+                                </div>
+                            </div>
+                        </td>
+                        <td>${match.homeScore} - ${match.awayScore}</td>
+                        <td>${statusText}</td>
+                        <td>${match.matchTime}</td>
+                        <td>
+                            <a href="match-details.html?id=${match.id}" class="match-details-btn" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                `;
+            }
+            
+            getStatusText(status) {
+                switch(status) {
+                    case 'live': return 'مباشر';
+                    case 'finished': return 'منتهية';
+                    case 'upcoming': return 'قادمة';
+                    default: return status;
+                }
+            }
+            
+            setupMatchCardListeners() {
+                // Add click listeners for match cards if needed
+            }
+            
+            updatePagination() {
+                const container = document.getElementById('matches-pagination');
+                if (!container) return;
+                
+                const totalPages = Math.ceil(this.filteredMatches.length / this.matchesPerPage);
+                
+                if (totalPages <= 1) {
+                    container.innerHTML = '';
+                    return;
+                }
+                
+                let paginationHTML = '';
+                
+                // Previous button
+                paginationHTML += `
+                    <button class="page-btn ${this.currentPage === 1 ? 'disabled' : ''}" 
+                            ${this.currentPage === 1 ? 'disabled' : ''}
+                            onclick="matchesPage.goToPage(${this.currentPage - 1})">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                `;
+                
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= this.currentPage - 2 && i <= this.currentPage + 2)) {
+                        paginationHTML += `
+                            <button class="page-btn ${this.currentPage === i ? 'active' : ''}"
+                                    onclick="matchesPage.goToPage(${i})">
+                                ${i}
+                            </button>
+                        `;
+                    } else if (i === this.currentPage - 3 || i === this.currentPage + 3) {
+                        paginationHTML += `<span class="page-btn" style="background: transparent; border: none;">...</span>`;
+                    }
+                }
+                
+                // Next button
+                paginationHTML += `
+                    <button class="page-btn ${this.currentPage === totalPages ? 'disabled' : ''}" 
+                            ${this.currentPage === totalPages ? 'disabled' : ''}
+                            onclick="matchesPage.goToPage(${this.currentPage + 1})">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                `;
+                
+                container.innerHTML = paginationHTML;
+            }
+            
+            goToPage(page) {
+                if (page < 1 || page > Math.ceil(this.filteredMatches.length / this.matchesPerPage)) {
+                    return;
+                }
+                
+                this.currentPage = page;
+                this.renderMatches();
+                this.updatePagination();
+                
+                // Scroll to top
+                window.scrollTo({
+                    top: document.querySelector('.matches-filters').offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            }
+            
+            updateLiveCounter() {
+                const liveMatches = this.allMatches.filter(match => match.status === 'live').length;
+                
+                // Update live count in header
+                const liveCountElement = document.getElementById('live-count');
+                if (liveCountElement) {
+                    liveCountElement.textContent = liveMatches;
+                }
+                
+                // Update live matches count in updates bar
+                const liveMatchesCountElement = document.getElementById('live-matches-count');
+                if (liveMatchesCountElement) {
+                    const matchesText = liveMatches === 1 ? 'مباراة مباشرة' : 'مباريات مباشرة';
+                    liveMatchesCountElement.innerHTML = `
+                        <i class="fas fa-play-circle"></i>
+                        <span>${liveMatches} ${matchesText}</span>
+                    `;
+                }
+                
+                // Show/hide live updates bar
+                const updatesBar = document.getElementById('live-updates-bar');
+                if (updatesBar) {
+                    if (liveMatches > 0) {
+                        updatesBar.style.display = 'flex';
+                    } else {
+                        updatesBar.style.display = 'none';
+                    }
+                }
+            }
+            
+            startLiveUpdates() {
+                // Update every 30 seconds
+                this.liveUpdateInterval = setInterval(() => {
+                    this.updateLiveMatches();
+                }, 30000);
+                
+                // Manual refresh button
+                const refreshBtn = document.getElementById('manual-refresh');
+                if (refreshBtn) {
+                    refreshBtn.addEventListener('click', () => {
+                        this.updateLiveMatches();
+                    });
+                }
+            }
+            
+            async updateLiveMatches() {
+                try {
+                    // In production, this would fetch live updates from API
+                    // For now, simulate live updates
+                    console.log('Updating live matches...');
+                    
+                    // Update the time for live matches
+                    this.allMatches.forEach(match => {
+                        if (match.status === 'live') {
+                            const currentMinute = parseInt(match.minute) || 0;
+                            if (currentMinute < 90) {
+                                match.minute = `${currentMinute + 1}'`;
+                                
+                                // Randomly update scores for live matches
+                                if (Math.random() < 0.1) { // 10% chance of goal
+                                    if (Math.random() < 0.5) {
+                                        match.homeScore++;
+                                    } else {
+                                        match.awayScore++;
+                                    }
+                                }
+                            } else {
+                                match.status = 'finished';
+                                match.minute = '';
+                            }
+                        }
+                    });
+                    
+                    // Re-render matches
+                    this.applyFilters();
+                    this.updateLiveCounter();
+                    
+                    // Show update notification
+                    this.showUpdateNotification('تم تحديث النتائج المباشرة');
+                    
+                } catch (error) {
+                    console.error('Failed to update live matches:', error);
+                }
+            }
+            
+            showUpdateNotification(message) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = 'live-updates-bar';
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 80px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    z-index: 1000;
+                    width: 90%;
+                    max-width: 500px;
+                    animation: slideIn 0.5s ease;
+                `;
+                notification.innerHTML = `
+                    <div class="live-updates-text">
+                        <i class="fas fa-check-circle"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.5s ease forwards';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 500);
+                }, 3000);
+            }
+            
+            showLoading(show) {
+                const loadingElement = document.getElementById('matches-loading');
+                if (loadingElement) {
+                    loadingElement.style.display = show ? 'block' : 'none';
+                }
+            }
+            
+            showNoMatches() {
+                const noMatchesElement = document.getElementById('no-matches');
+                const gridView = document.getElementById('matches-grid-view');
+                const listView = document.getElementById('matches-list-view');
+                
+                if (noMatchesElement) {
+                    noMatchesElement.style.display = 'block';
+                }
+                if (gridView) {
+                    gridView.style.display = 'none';
+                }
+                if (listView) {
+                    listView.style.display = 'none';
+                }
+            }
+            
+            hideNoMatches() {
+                const noMatchesElement = document.getElementById('no-matches');
+                const gridView = document.getElementById('matches-grid-view');
+                const listView = document.getElementById('matches-list-view');
+                
+                if (noMatchesElement) {
+                    noMatchesElement.style.display = 'none';
+                }
+                if (gridView && this.currentView === 'grid') {
+                    gridView.style.display = 'grid';
+                }
+                if (listView && this.currentView === 'list') {
+                    listView.style.display = 'block';
+                }
+            }
+            
+            showError(message) {
+                console.error('Matches Page Error:', message);
+                // You could show a user-friendly error message here
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.style.cssText = `
+                    background: var(--live-red);
+                    color: white;
+                    padding: 1rem;
+                    border-radius: 8px;
+                    margin: 1rem 0;
+                    text-align: center;
+                `;
+                errorDiv.textContent = message;
+                
+                const container = document.querySelector('.container');
+                if (container) {
+                    const firstChild = container.firstElementChild;
+                    if (firstChild) {
+                        container.insertBefore(errorDiv, firstChild);
+                    }
+                    
+                    // Auto remove after 5 seconds
+                    setTimeout(() => {
+                        if (errorDiv.parentNode) {
+                            errorDiv.remove();
+                        }
+                    }, 5000);
+                }
+            }
+            
+            setupEventListeners() {
+                // Add any additional event listeners here
+            }
+        }
+        
+        // Initialize page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hide loading screen
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                setTimeout(() => {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 500);
+                }, 1000);
+            }
+            
+            // Initialize matches page
+            window.matchesPage = new MatchesPage();
+        });
+    </script>
+</body>
+</html>

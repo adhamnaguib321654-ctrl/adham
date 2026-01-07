@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- === Meta Tags === -->
+    <title>البطولات الكبرى - 90+ كورة | دوريات أوروبا والعالم</title>
+    <meta name="description" content="شاهد كل البطولات الكبرى في كرة القدم - دوريات أوروبا، بطولات قارية، وكؤوس عالمية - 90+ كورة">
+    <meta name="keywords" content="الدوري الإنجليزي, دوري الأبطال, الدوري المصري, كأس العالم, الدوري الإسباني, الدوري الإيطالي">
+    <meta name="author" content="90+ كورة">
+    
+    <!-- === Open Graph === -->
+    <meta property="og:title" content="البطولات الكبرى - 90+ كورة">
+    <meta property="og:description" content="الدوريات والبطولات الكبرى في كرة القدم">
+    <meta property="og:image" content="https://90plus.com/images/major-leagues-og.jpg">
+    <meta property="og:url" content="https://90plus.com/leagues.html">
+    
+    <!-- === Twitter Cards === -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="البطولات الكبرى - 90+ كورة">
+    
+    <!-- === Structured Data === -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "البطولات الكبرى لكرة القدم",
+        "description": "قائمة بأهم بطولات كرة القدم في العالم",
+        "itemListElement": []
+    }
+    </script>
+    
+    <!-- === CSS Files === -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    
+    <!-- === Fonts & Icons === -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- === Favicon === -->
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+    
+    <style>
+        /* Major Leagues Page Specific Styles */
+        .major-leagues-page {
+            background: var(--dark-color);
+            min-height: 100vh;
+        }
+        
+        .leagues-page-header {
+            background: linear-gradient(135deg, 
+                rgba(255, 204, 0, 0.15), 
+                rgba(255, 204, 0, 0.05));
+            padding: 3rem 0 2rem;
+            border-bottom: 3px solid var(--cta-yellow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .leagues-page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 204, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 3rem;
+            color: var(--cta-yellow);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .page-title i {
+            font-size: 2.5rem;
+        }
+        
+        .page-description {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        
+        /* Leagues Grid */
+        .major-leagues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+        
+        /* Major League Card */
+        .major-league-card {
+            background: linear-gradient(145deg, var(--dark-gray), var(--black));
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            cursor: pointer;
+            height: 100%;
+        }
+        
+        .major-league-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--cta-yellow);
+            box-shadow: 0 20px 40px rgba(255, 204, 0, 0.15);
+        }
+        
+        .major-league-card.premier-league {
+            border-left: 5px solid #3d195b;
+        }
+        
+        .major-league-card.la-liga {
+            border-left: 5px solid #c60b1e;
+        }
+        
+        .major-league-card.serie-a {
+            border-left: 5px solid #1e5cb3;
+        }
+        
+        .major-league-card.bundesliga {
+            border-left: 5px solid #d3010c;
+        }
+        
+        .major-league-card.ligue-1 {
+            border-left: 5px solid #da291c;
+        }
+        
+        .major-league-card.champions-league {
+            border-left: 5px solid #004d98;
+        }
+        
+        .major-league-card.europa-league {
+            border-left: 5px solid #ffcc00;
+        }
+        
+        .major-league-card.egyptian-premier {
+            border-left: 5px solid #ce1126;
+        }
+        
+        .major-league-card.world-cup {
+            border-left: 5px solid #009f3d;
+        }
+        
+        .major-league-card.afcon {
+            border-left: 5px solid #ff9e1b;
+        }
+        
+        .league-card-header {
+            padding: 2rem;
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .league-card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .league-card-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 1.5rem;
+        }
+        
+        .league-logo-container {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .league-main-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .league-title-section {
+            flex: 1;
+        }
+        
+        .league-name {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .league-name-en {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .league-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .status-live {
+            background: linear-gradient(135deg, #00a859, #007a43);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        .status-upcoming {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .status-finished {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            color: white;
+        }
+        
+        .league-card-body {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .league-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .league-stat {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        .league-stat:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--cta-yellow);
+            display: block;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+        
+        .league-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .league-info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .info-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .info-value {
+            font-weight: 600;
+            color: var(--white);
+            font-size: 0.95rem;
+        }
+        
+        .league-card-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .top-teams {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .team-logo-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .team-logo-circle:hover {
+            transform: scale(1.1);
+            border-color: var(--cta-yellow);
+        }
+        
+        .team-logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+            background: white;
+        }
+        
+        .view-details-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--cta-yellow), #e6b800);
+            color: var(--dark-color);
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .view-details-btn:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
+        }
+        
+        /* Sections by Continent */
+        .continent-section {
+            margin: 4rem 0 3rem;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--cta-yellow);
+            border-radius: 12px;
+            font-size: 1.5rem;
+            color: var(--dark-color);
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: var(--white);
+            margin: 0;
+        }
+        
+        .section-description {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* League Types Legend */
+        .types-legend {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+        
+        .type-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+        
+        .type-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .type-league-color {
+            background: var(--primary-green);
+        }
+        
+        .type-cup-color {
+            background: var(--upcoming-blue);
+        }
+        
+        .type-international-color {
+            background: var(--live-red);
+        }
+        
+        /* Quick Stats */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--dark-gray), var(--black));
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cta-yellow);
+        }
+        
+        .stat-card-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--cta-yellow);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .major-leagues-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .major-leagues-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .league-card-header {
+                padding: 1.5rem;
+                min-height: 150px;
+            }
+            
+            .league-logo-container {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .league-name {
+                font-size: 1.5rem;
+            }
+            
+            .league-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .league-card-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+            
+            .top-teams {
+                justify-content: center;
+            }
+            
+            .view-details-btn {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .league-card-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .league-card-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .league-stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode major-leagues-page">
+    <!-- === Loading Screen === -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="ball"></div>
+            <div class="ball"></div>
+            <div class="ball"></div>
+            <div class="logo-loader">90+</div>
+        </div>
+    </div>
+
+    <!-- === Header === -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <!-- Logo Area -->
+                <div class="logo-area">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <span class="ninety">90</span>
+                            <span class="plus">+</span>
+                        </div>
+                        <div class="logo-text">
+                            <span class="main-text">90+ كورة</span>
+                            <span class="sub-text">كل ما تحتاجه في عالم كرة القدم</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Main Navigation -->
+                <nav class="main-nav">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i> 
+                            <span>الرئيسية</span>
+                        </a></li>
+                        <li><a href="matches.html" class="nav-link">
+                            <i class="fas fa-futbol"></i> 
+                            <span>المباريات</span>
+                        </a></li>
+                        <li><a href="standings.html" class="nav-link">
+                            <i class="fas fa-table"></i> 
+                            <span>الترتيب</span>
+                        </a></li>
+                        <li><a href="leagues.html" class="nav-link active">
+                            <i class="fas fa-trophy"></i> 
+                            <span>البطولات</span>
+                        </a></li>
+                        <li><a href="teams.html" class="nav-link">
+                            <i class="fas fa-users"></i> 
+                            <span>الفرق</span>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <button class="lang-btn" id="lang-toggle">
+                            <i class="fas fa-globe"></i>
+                            <span>العربية</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="lang-dropdown" id="lang-dropdown">
+                            <a href="#" data-lang="ar">🇸🇦 العربية</a>
+                            <a href="#" data-lang="en">🇺🇸 English</a>
+                            <a href="#" data-lang="es">🇪🇸 Español</a>
+                            <a href="#" data-lang="fr">🇫🇷 Français</a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- === Mobile Menu === -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo-mobile">
+                <span class="ninety">90</span>
+                <span class="plus">+</span>
+            </div>
+            <button class="close-menu" id="close-menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">
+                <i class="fas fa-home"></i> 
+                <span>الرئيسية</span>
+            </a>
+            <a href="matches.html" class="mobile-nav-link">
+                <i class="fas fa-futbol"></i> 
+                <span>المباريات</span>
+            </a>
+            <a href="standings.html" class="mobile-nav-link">
+                <i class="fas fa-table"></i> 
+                <span>الترتيب</span>
+            </a>
+            <a href="leagues.html" class="mobile-nav-link active">
+                <i class="fas fa-trophy"></i> 
+                <span>البطولات</span>
+            </a>
+            <a href="teams.html" class="mobile-nav-link">
+                <i class="fas fa-users"></i> 
+                <span>الفرق</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- === Page Header === -->
+    <section class="leagues-page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title">
+                    <i class="fas fa-crown"></i>
+                    <span>البطولات الكبرى</span>
+                </h1>
+                <p class="page-description">
+                    استكشف عالم بطولات كرة القدم الكبرى. دوريات أوروبا، بطولات قارية، وكؤوس عالمية. تابع الترتيب، المباريات، والإحصائيات
+                </p>
+                
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-card-number" id="total-leagues">15</div>
+                        <div class="stat-label">بطولة كبرى</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number" id="active-leagues">12</div>
+                        <div class="stat-label">بطولة نشطة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number" id="total-teams">280</div>
+                        <div class="stat-label">فريق</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-number">3,500+</div>
+                        <div class="stat-label">مباراة سنوياً</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Main Content === -->
+    <main class="main-content">
+        <div class="container">
+            <!-- League Types Legend -->
+            <div class="types-legend">
+                <div class="type-item">
+                    <span class="type-color type-league-color"></span>
+                    <span>دوريات محلية</span>
+                </div>
+                <div class="type-item">
+                    <span class="type-color type-cup-color"></span>
+                    <span>كؤوس محلية</span>
+                </div>
+                <div class="type-item">
+                    <span class="type-color type-international-color"></span>
+                    <span>بطولات قارية</span>
+                </div>
+            </div>
+
+            <!-- European Major Leagues -->
+            <section class="continent-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-euro-sign"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">دوريات أوروبا الكبرى</h2>
+                        <p class="section-description">أقوى وأشهر الدوريات في العالم</p>
+                    </div>
+                </div>
+                
+                <div class="major-leagues-grid" id="european-leagues">
+                    <!-- European leagues will be loaded here -->
+                </div>
+            </section>
+
+            <!-- International Tournaments -->
+            <section class="continent-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">بطولات قارية وعالمية</h2>
+                        <p class="section-description">بطولات المنتخبات والأندية على مستوى القارات</p>
+                    </div>
+                </div>
+                
+                <div class="major-leagues-grid" id="international-leagues">
+                    <!-- International leagues will be loaded here -->
+                </div>
+            </section>
+
+            <!-- African & Arab Leagues -->
+            <section class="continent-section">
+                <div class="section-header">
+                    <div class="section-icon">
+                        <i class="fas fa-globe-africa"></i>
+                    </div>
+                    <div>
+                        <h2 class="section-title">بطولات عربية وأفريقية</h2>
+                        <p class="section-description">أهم البطولات في الوطن العربي وقارة أفريقيا</p>
+                    </div>
+                </div>
+                
+                <div class="major-leagues-grid" id="african-leagues">
+                    <!-- African leagues will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- === Footer === -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2024 <strong>90+ كورة</strong>. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="footer-links-bottom">
+                    <a href="privacy.html">سياسة الخصوصية</a>
+                    <a href="terms.html">شروط الاستخدام</a>
+                    <a href="sitemap.xml">خريطة الموقع</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- === JavaScript === -->
+    <script>
+        // Major Leagues Page Script
+        class MajorLeaguesPage {
+            constructor() {
+                this.majorLeagues = [];
+                this.init();
+            }
+            
+            init() {
+                this.loadMajorLeagues();
+                this.setupEventListeners();
+            }
+            
+            async loadMajorLeagues() {
+                try {
+                    // Simulate loading
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                    
+                    this.majorLeagues = this.getMajorLeaguesData();
+                    this.renderLeagues();
+                    this.updateStats();
+                    
+                } catch (error) {
+                    console.error('Failed to load leagues:', error);
+                    this.showError('فشل في تحميل البطولات');
+                }
+            }
+            
+            getMajorLeaguesData() {
+                return [
+                    // === European Major Leagues ===
+                    {
+                        id: 'premier-league',
+                        name: 'الدوري الإنجليزي الممتاز',
+                        nameEn: 'Premier League',
+                        logo: 'images/leagues/premier-league.png',
+                        type: 'league',
+                        status: 'active',
+                        country: 'إنجلترا',
+                        continent: 'europe',
+                        teams: 20,
+                        matches: 380,
+                        champion: 'مانشستر سيتي',
+                        founded: 1992,
+                        currentRound: 'الجولة 24',
+                        totalRounds: 38,
+                        topTeams: ['man-city', 'liverpool', 'arsenal'],
+                        bgColor: '#3d195b',
+                        isMajor: true
+                    },
+                    {
+                        id: 'la-liga',
+                        name: 'الدوري الإسباني',
+                        nameEn: 'La Liga',
+                        logo: 'images/leagues/la-liga.png',
+                        type: 'league',
+                        status: 'active',
+                        country: 'إسبانيا',
+                        continent: 'europe',
+                        teams: 20,
+                        matches: 380,
+                        champion: 'برشلونة',
+                        founded: 1929,
+                        currentRound: 'الجولة 23',
+                        totalRounds: 38,
+                        topTeams: ['real-madrid', 'barcelona', 'atletico'],
+                        bgColor: '#c60b1e',
+                        isMajor: true
+                    },
+                    {
+                        id: 'serie-a',
+                        name: 'الدوري الإيطالي',
+                        nameEn: 'Serie A',
+                        logo: 'images/leagues/serie-a.png',
+                        type: 'league',
+                        status: 'active',
+                        country: 'إيطاليا',
+                        continent: 'europe',
+                        teams: 20,
+                        matches: 380,
+                        champion: 'نابولي',
+                        founded: 1898,
+                        currentRound: 'الجولة 22',
+                        totalRounds: 38,
+                        topTeams: ['juventus', 'inter', 'milan'],
+                        bgColor: '#1e5cb3',
+                        isMajor: true
+                    },
+                    {
+                        id: 'bundesliga',
+                        name: 'الدوري الألماني',
+                        nameEn: 'Bundesliga',
+                        logo: 'images/leagues/bundesliga.png',
+                        type: 'league',
+                        status: 'active',
+                        country: 'ألمانيا',
+                        continent: 'europe',
+                        teams: 18,
+                        matches: 306,
+                        champion: 'بايرن ميونخ',
+                        founded: 1963,
+                        currentRound: 'الجولة 20',
+                        totalRounds: 34,
+                        topTeams: ['bayern', 'dortmund', 'rb-leipzig'],
+                        bgColor: '#d3010c',
+                        isMajor: true
+                    },
+                    {
+                        id: 'ligue-1',
+                        name: 'الدوري الفرنسي',
+                        nameEn: 'Ligue 1',
+                        logo: 'images/leagues/ligue-1.png',
+                        type: 'league',
+                        status: 'active',
+                        country: 'فرنسا',
+                        continent: 'europe',
+                        teams: 18,
+                        matches: 306,
+                        champion: 'باريس سان جيرمان',
+                        founded: 1932,
+                        currentRound: 'الجولة 21',
+                        totalRounds: 34,
+                        topTeams: ['psg', 'monaco', 'marseille'],
+                        bgColor: '#da291c',
+                        isMajor: true
+                    },
+                    
+                    // === International Tournaments ===
+                    {
+                        id: 'champions-league',
+                        name: 'دوري أبطال أوروبا',
+                        nameEn: 'UEFA Champions League',
+                        logo: 'images/leagues/champions-league.png',
+                        type: 'international',
+                        status: 'active',
+                        country: 'أوروبا',
+                        continent: 'international',
+                        teams: 32,
+                        matches: 125,
+                        champion: 'مانشستر سيتي',
+                        founded: 1955,
+                        currentRound: 'دور الـ16',
+                        totalRounds: 'نهائي',
+                        topTeams: ['real-madrid', 'bayern', 'man-city'],
+                        bgColor: '#004d98',
+                        isMajor: true
+                    },
+                    {
+                        id: 'europa-league',
+                        name: 'الدوري الأوروبي',
+                        nameEn: 'UEFA Europa League',
+                        logo: 'images/leagues/europa-league.png',
+                        type: 'international',
+                        status: 'active',
+                        country: 'أوروبا',
+                        continent: 'international',
+                        teams: 32,
+                        matches: 197,
+                        champion: 'إشبيلية',
+                        founded: 1971,
+                        currentRound: 'دور الـ32',
+                        totalRounds: 'نهائي',
+                        topTeams: ['liverpool', 'roma', 'leverkusen'],
+                        bgColor: '#ffcc00',
+                        isMajor: true
+                    },
+                    {
+                        id: 'world-cup',
+                        name: 'كأس العالم',
+                        nameEn: 'FIFA World Cup',
+                        logo: 'images/leagues/world-cup.png',
+                        type: 'international',
+                        status: 'finished',
+                        country: 'العالم',
+                        continent: 'international',
+                        teams: 32,
+                        matches: 64,
+                        champion: 'الأرجنتين',
+                        founded: 1930,
+                        currentRound: 'انتهت',
+                        totalRounds: 'نهائي',
+                        topTeams: ['argentina-nt', 'france-nt', 'croatia-nt'],
+                        bgColor: '#009f3d',
+                        isMajor: true
+                    },
+                    {
+                        id: 'euro',
+                        name: 'بطولة أمم أوروبا',
+                        nameEn: 'UEFA European Championship',
+                        logo: 'images/leagues/euro.png',
+                        type: 'international',
+                        status: 'upcoming',
+                        country: 'أوروبا',
+                        continent: 'international',
+                        teams: 24,
+                        matches: 51,
+                        champion: 'إيطاليا',
+                        founded: 1960,
+                        currentRound: 'تصفيات',
+                        totalRounds: 'نهائي',
+                        topTeams: ['italy-nt', 'england-nt', 'france-nt'],
+                        bgColor: '#0033a0',
+                        isMajor: true
+                    },
+                    
+                    // === African & Arab Leagues ===
+                    {
+                        id: 'egyptian-premier',
+                        name: 'الدوري المصري الممتاز',
+                        nameEn: 'Egyptian Premier League',
+                        logo: 'images/leagues/egyptian-premier.png',
+                        type: 'league',
+                        status: 'active',
+                        country: 'مصر',
+                        continent: 'africa',
+                        teams: 18,
+                        matches: 306,
+                        champion: 'الأهلي',
+                        founded: 1948,
+                        currentRound: 'الجولة 18',
+                        totalRounds: 34,
+                        topTeams: ['alahly', 'zamalek', 'pyramids'],
+                        bgColor: '#ce1126',
+                        isMajor: true
+                    },
+                    {
+                        id: 'afcon',
+                        name: 'كأس أمم أفريقيا',
+                        nameEn: 'Africa Cup of Nations',
+                        logo: 'images/leagues/afcon.png',
+                        type: 'international',
+                        status: 'active',
+                        country: 'أفريقيا',
+                        continent: 'africa',
+                        teams: 24,
+                        matches: 52,
+                        champion: 'السنغال',
+                        founded: 1957,
+                        currentRound: 'دور الـ16',
+                        totalRounds: 'نهائي',
+                        topTeams: ['senegal-nt', 'egypt-nt', 'morocco-nt'],
+                        bgColor: '#ff9e1b',
+                        isMajor: true
+                    },
+                    {
+                        id: 'saudi-pro',
+                        name: 'الدوري السعودي',
+                        nameEn: 'Saudi Pro League',
+                        logo: 'images/leagues/saudi-pro.png',
+                        type: 'league',
+                        status: 'active',
+                        country: 'السعودية',
+                        continent: 'asia',
+                        teams: 18,
+                        matches: 306,
+                        champion: 'الاتحاد',
+                        founded: 1976,
+                        currentRound: 'الجولة 19',
+                        totalRounds: 34,
+                        topTeams: ['al-hilal', 'al-nassr', 'al-ittihad'],
+                        bgColor: '#006c35',
+                        isMajor: true
+                    },
+                    {
+                        id: 'champions-league-africa',
+                        name: 'دوري أبطال أفريقيا',
+                        nameEn: 'CAF Champions League',
+                        logo: 'images/leagues/caf-cl.png',
+                        type: 'international',
+                        status: 'active',
+                        country: 'أفريقيا',
+                        continent: 'africa',
+                        teams: 16,
+                        matches: 125,
+                        champion: 'الوداد',
+                        founded: 1964,
+                        currentRound: 'مجموعات',
+                        totalRounds: 'نهائي',
+                        topTeams: ['alahly', 'esperance', 'wydad'],
+                        bgColor: '#00923f',
+                        isMajor: true
+                    },
+                    {
+                        id: 'arab-cup',
+                        name: 'كأس العرب',
+                        nameEn: 'Arab Cup',
+                        logo: 'images/leagues/arab-cup.png',
+                        type: 'international',
+                        status: 'finished',
+                        country: 'العالم العربي',
+                        continent: 'asia',
+                        teams: 16,
+                        matches: 32,
+                        champion: 'الجزائر',
+                        founded: 1963,
+                        currentRound: 'انتهت',
+                        totalRounds: 'نهائي',
+                        topTeams: ['algeria-nt', 'tunisia-nt', 'qatar-nt'],
+                        bgColor: '#00843d',
+                        isMajor: true
+                    },
+                    {
+                        id: 'copa-libertadores',
+                        name: 'كوبا ليبرتادوريس',
+                        nameEn: 'Copa Libertadores',
+                        logo: 'images/leagues/copa-libertadores.png',
+                        type: 'international',
+                        status: 'active',
+                        country: 'أمريكا الجنوبية',
+                        continent: 'south-america',
+                        teams: 32,
+                        matches: 155,
+                        champion: 'فلومينينسي',
+                        founded: 1960,
+                        currentRound: 'مجموعات',
+                        totalRounds: 'نهائي',
+                        topTeams: ['flamengo', 'river-plate', 'boca-juniors'],
+                        bgColor: '#ffde00',
+                        isMajor: true
+                    }
+                ];
+            }
+            
+            renderLeagues() {
+                // Group leagues by continent
+                const europeanLeagues = this.majorLeagues.filter(l => l.continent === 'europe');
+                const internationalLeagues = this.majorLeagues.filter(l => l.continent === 'international');
+                const africanLeagues = this.majorLeagues.filter(l => l.continent === 'africa' || l.continent === 'asia' || l.continent === 'south-america');
+                
+                // Render European leagues
+                const europeContainer = document.getElementById('european-leagues');
+                if (europeContainer) {
+                    europeContainer.innerHTML = europeanLeagues.map(league => 
+                        this.createLeagueCard(league)
+                    ).join('');
+                }
+                
+                // Render International leagues
+                const intlContainer = document.getElementById('international-leagues');
+                if (intlContainer) {
+                    intlContainer.innerHTML = internationalLeagues.map(league => 
+                        this.createLeagueCard(league)
+                    ).join('');
+                }
+                
+                // Render African & Arab leagues
+                const africaContainer = document.getElementById('african-leagues');
+                if (africaContainer) {
+                    africaContainer.innerHTML = africanLeagues.map(league => 
+                        this.createLeagueCard(league)
+                    ).join('');
+                }
+                
+                // Add click events to all cards
+                this.setupCardClickEvents();
+            }
+            
+            createLeagueCard(league) {
+                const statusClass = this.getStatusClass(league.status);
+                const statusText = this.getStatusText(league.status);
+                
+                return `
+                    <div class="major-league-card ${league.id}" data-league-id="${league.id}">
+                        <div class="league-card-header">
+                            <div class="league-card-bg" style="background-color: ${league.bgColor}"></div>
+                            <div class="league-card-content">
+                                <div class="league-logo-container">
+                                    <img src="${league.logo}" alt="${league.name}" class="league-main-logo">
+                                </div>
+                                <div class="league-title-section">
+                                    <h3 class="league-name">${league.name}</h3>
+                                    <p class="league-name-en">${league.nameEn}</p>
+                                    <span class="league-status-badge ${statusClass}">
+                                        <i class="fas fa-circle"></i>
+                                        ${statusText}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="league-card-body">
+                            <div class="league-stats-grid">
+                                <div class="league-stat">
+                                    <span class="stat-number">${league.teams}</span>
+                                    <span class="stat-label">عدد الفرق</span>
+                                </div>
+                                <div class="league-stat">
+                                    <span class="stat-number">${league.matches}</span>
+                                    <span class="stat-label">عدد المباريات</span>
+                                </div>
+                                <div class="league-stat">
+                                    <span class="stat-number">${league.founded}</span>
+                                    <span class="stat-label">سنة التأسيس</span>
+                                </div>
+                            </div>
+                            
+                            <div class="league-info-list">
+                                <div class="league-info-item">
+                                    <span class="info-label">البلد / القارة:</span>
+                                    <span class="info-value">${league.country}</span>
+                                </div>
+                                <div class="league-info-item">
+                                    <span class="info-label">البطل الحالي:</span>
+                                    <span class="info-value">${league.champion}</span>
+                                </div>
+                                <div class="league-info-item">
+                                    <span class="info-label">الجولة الحالية:</span>
+                                    <span class="info-value">${league.currentRound}</span>
+                                </div>
+                                <div class="league-info-item">
+                                    <span class="info-label">نوع البطولة:</span>
+                                    <span class="info-value">${this.getTypeName(league.type)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="league-card-footer">
+                            <div class="top-teams">
+                                ${this.getTopTeamsLogos(league.topTeams)}
+                            </div>
+                            <a href="league-details.html?id=${league.id}" class="view-details-btn">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>عرض التفاصيل</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            getTopTeamsLogos(teamIds) {
+                // Map team IDs to actual logo paths
+                const teamLogos = {
+                    'man-city': 'images/teams/man-city.png',
+                    'liverpool': 'images/teams/liverpool.png',
+                    'arsenal': 'images/teams/arsenal.png',
+                    'real-madrid': 'images/teams/real-madrid.png',
+                    'barcelona': 'images/teams/barcelona.png',
+                    'atletico': 'images/teams/atletico.png',
+                    'juventus': 'images/teams/juventus.png',
+                    'inter': 'images/teams/inter.png',
+                    'milan': 'images/teams/milan.png',
+                    'bayern': 'images/teams/bayern.png',
+                    'dortmund': 'images/teams/dortmund.png',
+                    'rb-leipzig': 'images/teams/leipzig.png',
+                    'psg': 'images/teams/psg.png',
+                    'monaco': 'images/teams/monaco.png',
+                    'marseille': 'images/teams/marseille.png',
+                    'leverkusen': 'images/teams/leverkusen.png',
+                    'roma': 'images/teams/roma.png',
+                    'sevilla': 'images/teams/sevilla.png',
+                    'alahly': 'images/teams/alahly.png',
+                    'zamalek': 'images/teams/zamalek.png',
+                    'pyramids': 'images/teams/pyramids.png',
+                    'al-hilal': 'images/teams/al-hilal.png',
+                    'al-nassr': 'images/teams/al-nassr.png',
+                    'al-ittihad': 'images/teams/al-ittihad.png',
+                    'esperance': 'images/teams/esperance.png',
+                    'wydad': 'images/teams/wydad.png',
+                    'flamengo': 'images/teams/flamengo.png',
+                    'river-plate': 'images/teams/river-plate.png',
+                    'boca-juniors': 'images/teams/boca-juniors.png',
+                    'argentina-nt': 'images/teams/argentina-nt.png',
+                    'france-nt': 'images/teams/france-nt.png',
+                    'croatia-nt': 'images/teams/croatia-nt.png',
+                    'italy-nt': 'images/teams/italy-nt.png',
+                    'england-nt': 'images/teams/england-nt.png',
+                    'senegal-nt': 'images/teams/senegal-nt.png',
+                    'egypt-nt': 'images/teams/egypt-nt.png',
+                    'morocco-nt': 'images/teams/morocco-nt.png',
+                    'algeria-nt': 'images/teams/algeria-nt.png',
+                    'tunisia-nt': 'images/teams/tunisia-nt.png',
+                    'qatar-nt': 'images/teams/qatar-nt.png'
+                };
+                
+                return teamIds.map(teamId => {
+                    const logo = teamLogos[teamId] || 'images/teams/default.png';
+                    return `
+                        <div class="team-logo-circle" title="${teamId}">
+                            <img src="${logo}" alt="${teamId}">
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            getStatusClass(status) {
+                switch(status) {
+                    case 'active': return 'status-live';
+                    case 'upcoming': return 'status-upcoming';
+                    case 'finished': return 'status-finished';
+                    default: return 'status-finished';
+                }
+            }
+            
+            getStatusText(status) {
+                switch(status) {
+                    case 'active': return 'مستمرة';
+                    case 'upcoming': return 'قادمة';
+                    case 'finished': return 'منتهية';
+                    default: return status;
+                }
+            }
+            
+            getTypeName(type) {
+                switch(type) {
+                    case 'league': return 'دوري محلي';
+                    case 'cup': return 'كأس محلي';
+                    case 'international': return 'بطولة قارية';
+                    default: return type;
+                }
+            }
+            
+            setupCardClickEvents() {
+                document.querySelectorAll('.major-league-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        // Don't trigger if clicking on the button
+                        if (!e.target.closest('.view-details-btn')) {
+                            const leagueId = card.dataset.leagueId;
+                            window.location.href = `league-details.html?id=${leagueId}`;
+                        }
+                    });
+                });
+            }
+            
+            updateStats() {
+                const totalLeagues = this.majorLeagues.length;
+                const activeLeagues = this.majorLeagues.filter(l => l.status === 'active').length;
+                const totalTeams = this.majorLeagues.reduce((sum, league) => sum + league.teams, 0);
+                
+                document.getElementById('total-leagues').textContent = totalLeagues;
+                document.getElementById('active-leagues').textContent = activeLeagues;
+                document.getElementById('total-teams').textContent = totalTeams;
+            }
+            
+            setupEventListeners() {
+                // Additional event listeners can be added here
+            }
+            
+            showError(message) {
+                console.error('Major Leagues Page Error:', message);
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.style.cssText = `
+                    background: var(--live-red);
+                    color: white;
+                    padding: 1rem;
+                    border-radius: 8px;
+                    margin: 1rem 0;
+                    text-align: center;
+                    position: fixed;
+                    top: 100px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    z-index: 1000;
+                    max-width: 500px;
+                    width: 90%;
+                `;
+                errorDiv.textContent = message;
+                
+                document.body.appendChild(errorDiv);
+                
+                setTimeout(() => {
+                    if (errorDiv.parentNode) {
+                        errorDiv.remove();
+                    }
+                }, 5000);
+            }
+        }
+        
+        // Initialize page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hide loading screen
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                setTimeout(() => {
+                    loadingScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 500);
+                }, 1000);
+            }
+            
+            // Initialize major leagues page
+            window.majorLeaguesPage = new MajorLeaguesPage();
+        });
+    </script>
+</body>
+</html>

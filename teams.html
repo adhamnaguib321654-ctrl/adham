@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- === Meta Tags === -->
+    <title>الفرق - 90+ كورة | كل فرق كرة القدم العالمية والعربية</title>
+    <meta name="description" content="استكشف كل فرق كرة القدم العالمية والعربية - الأندية والمنتخبات من كل الدوريات والبطولات">
+    <meta name="keywords" content="فرق كرة القدم, أندية كرة قدم, منتخبات وطنية, الأهلي, الزمالك, مانشستر سيتي, ريال مدريد, برشلونة">
+    <meta name="author" content="90+ كورة">
+    
+    <!-- === Open Graph === -->
+    <meta property="og:title" content="الفرق - 90+ كورة">
+    <meta property="og:description" content="استكشف كل فرق كرة القدم">
+    <meta property="og:image" content="https://90plus.com/images/teams-og.jpg">
+    <meta property="og:url" content="https://90plus.com/teams.html">
+    
+    <!-- === Twitter Cards === -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="الفرق - 90+ كورة">
+    
+    <!-- === Structured Data === -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "فرق كرة القدم",
+        "description": "قائمة شاملة بجميع فرق كرة القدم",
+        "itemListElement": []
+    }
+    </script>
+    
+    <!-- === CSS Files === -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    
+    <!-- === Fonts & Icons === -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- === Favicon === -->
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+    
+    <!-- === Language Alternates === -->
+    <link rel="alternate" hreflang="ar" href="https://90plus.com/teams.html">
+    <link rel="alternate" hreflang="en" href="https://90plus.com/en/teams.html">
+    
+    <style>
+        /* Page Specific Styles for Teams */
+        .teams-page-header {
+            background: linear-gradient(135deg, rgba(255, 59, 48, 0.1), rgba(255, 59, 48, 0.05));
+            padding: 3rem 0;
+            border-bottom: 3px solid var(--live-red);
+            margin-bottom: 2rem;
+        }
+        
+        .teams-filter {
+            background: var(--dark-gray);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--gray);
+        }
+        
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray);
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .view-btn.active {
+            background: var(--live-red);
+            color: var(--white);
+            border-color: var(--live-red);
+        }
+        
+        .filter-options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .filter-group label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-group select {
+            padding: 0.8rem;
+            background: var(--black);
+            border: 1px solid var(--gray);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        
+        .search-box-teams {
+            position: relative;
+            margin-top: 1rem;
+        }
+        
+        .search-box-teams input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            background: var(--black);
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+        
+        .search-box-teams i {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        /* Teams Grid View */
+        .teams-grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .team-card {
+            background: var(--dark-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--live-red);
+            box-shadow: 0 10px 20px rgba(255, 59, 48, 0.1);
+        }
+        
+        .team-card-header {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--gray);
+            background: var(--gray);
+        }
+        
+        .team-logo-card {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin: 0 auto 1rem;
+        }
+        
+        .team-card-body {
+            padding: 1.5rem;
+        }
+        
+        .team-card-body h3 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .team-card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .team-info-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+        
+        .team-info-label {
+            color: var(--text-secondary);
+        }
+        
+        .team-info-value {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        /* Teams List View */
+        .teams-list-view {
+            display: none;
+        }
+        
+        .teams-list-view.active {
+            display: block;
+        }
+        
+        .teams-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--dark-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray);
+            margin-bottom: 3rem;
+        }
+        
+        .teams-table thead {
+            background: var(--live-red);
+        }
+        
+        .teams-table th {
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            color: var(--white);
+            border-bottom: 2px solid var(--live-red-dark);
+        }
+        
+        .teams-table tbody tr {
+            border-bottom: 1px solid var(--gray);
+            transition: background-color 0.3s ease;
+        }
+        
+        .teams-table tbody tr:hover {
+            background: var(--gray);
+        }
+        
+        .teams-table td {
+            padding: 0.8rem;
+            text-align: center;
+        }
+        
+        .team-list-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem;
+        }
+        
+        .team-logo-small {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+        
+        .team-name-list {
+            flex: 1;
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        /* Teams Stats */
+        .teams-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .team-stat-card {
+            background: var(--dark-gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--gray);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .team-stat-card:hover {
+            border-color: var(--live-red);
+            transform: translateY(-2px);
+        }
+        
+        .team-stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--live-red);
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Featured Teams */
+        .featured-teams {
+            margin: 3rem 0;
+        }
+        
+        .featured-teams-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .featured-teams-title i {
+            color: var(--live-red);
+            font-size: 1.5rem;
+        }
+        
+        .featured-teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .featured-team-card {
+            background: var(--dark-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .featured-team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--live-red);
+            box-shadow: 0 10px 20px rgba(255, 59, 48, 0.1);
+        }
+        
+        .featured-team-header {
+            padding: 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--live-red), #ff6b6b);
+            color: var(--white);
+        }
+        
+        .featured-team-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin: 0 auto 1rem;
+        }
+        
+        .featured-team-body {
+            padding: 1.5rem;
+        }
+        
+        .featured-team-body h3 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .featured-team-country {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .featured-team-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        /* Alphabet Filter */
+        .alphabet-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+        
+        .alphabet-letter {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray);
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .alphabet-letter:hover {
+            background: var(--light-gray);
+            border-color: var(--live-red);
+        }
+        
+        .alphabet-letter.active {
+            background: var(--live-red);
+            color: var(--white);
+            border-color: var(--live-red);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .filter-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .teams-grid-view {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .team-card-header {
+                padding: 1rem;
+            }
+            
+            .team-logo-card {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .featured-teams-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .filter-options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .teams-grid-view {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .team-card-body {
+                padding: 1rem;
+            }
+            
+            .alphabet-filter {
+                gap: 0.3rem;
+            }
+            
+            .alphabet-letter {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- === Loading Screen === -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="ball"></div>
+            <div class="ball"></div>
+            <div class="ball"></div>
+            <div class="logo-loader">90+</div>
+        </div>
+    </div>
+
+    <!-- === Header === -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <!-- Logo Area -->
+                <div class="logo-area">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <span class="ninety">90</span>
+                            <span class="plus">+</span>
+                        </div>
+                        <div class="logo-text">
+                            <span class="main-text">90+ كورة</span>
+                            <span class="sub-text">كل ما تحتاجه في عالم كرة القدم</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Main Navigation -->
+                <nav class="main-nav">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i> 
+                            <span data-translate="navigation.home">الرئيسية</span>
+                        </a></li>
+                        <li><a href="matches.html" class="nav-link">
+                            <i class="fas fa-futbol"></i> 
+                            <span data-translate="navigation.matches">المباريات</span>
+                        </a></li>
+                        <li><a href="standings.html" class="nav-link">
+                            <i class="fas fa-table"></i> 
+                            <span data-translate="navigation.standings">الترتيب</span>
+                        </a></li>
+                        <li><a href="leagues.html" class="nav-link">
+                            <i class="fas fa-trophy"></i> 
+                            <span data-translate="navigation.leagues">البطولات</span>
+                        </a></li>
+                        <li><a href="teams.html" class="nav-link active">
+                            <i class="fas fa-users"></i> 
+                            <span data-translate="navigation.teams">الفرق</span>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <button class="lang-btn" id="lang-toggle">
+                            <i class="fas fa-globe"></i>
+                            <span data-translate="language.arabic">العربية</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="lang-dropdown" id="lang-dropdown">
+                            <a href="#" data-lang="ar">🇸🇦 العربية</a>
+                            <a href="#" data-lang="en">🇺🇸 English</a>
+                            <a href="#" data-lang="es">🇪🇸 Español</a>
+                            <a href="#" data-lang="fr">🇫🇷 Français</a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- === Mobile Menu === -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo-mobile">
+                <span class="ninety">90</span>
+                <span class="plus">+</span>
+            </div>
+            <button class="close-menu" id="close-menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">
+                <i class="fas fa-home"></i> 
+                <span data-translate="navigation.home">الرئيسية</span>
+            </a>
+            <a href="matches.html" class="mobile-nav-link">
+                <i class="fas fa-futbol"></i> 
+                <span data-translate="navigation.matches">المباريات</span>
+            </a>
+            <a href="standings.html" class="mobile-nav-link">
+                <i class="fas fa-table"></i> 
+                <span data-translate="navigation.standings">الترتيب</span>
+            </a>
+            <a href="leagues.html" class="mobile-nav-link">
+                <i class="fas fa-trophy"></i> 
+                <span data-translate="navigation.leagues">البطولات</span>
+            </a>
+            <a href="teams.html" class="mobile-nav-link active">
+                <i class="fas fa-users"></i> 
+                <span data-translate="navigation.teams">الفرق</span>
+            </a>
+        </nav>
+        
+        <div class="mobile-actions">
+            <div class="mobile-lang">
+                <select id="mobile-lang-select">
+                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="en">🇺🇸 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- === Page Header === -->
+    <section class="teams-page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title">
+                    <i class="fas fa-users"></i>
+                    <span data-translate="navigation.teams">الفرق</span>
+                </h1>
+                <p class="page-description">
+                    استكشف عالم فرق كرة القدم. أندية ومنتخبات من كل أنحاء العالم مع إحصائيات مفصلة ومعلومات شاملة
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- === Main Content === -->
+    <main class="main-content">
+        <div class="container">
+            <!-- === Teams Filter === -->
+            <div class="teams-filter">
+                <div class="filter-header">
+                    <h3 data-translate="teams.filter">تصفية الفرق</h3>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filter-options-grid">
+                    <div class="filter-group">
+                        <label for="team-type-filter">
+                            <i class="fas fa-flag"></i>
+                            <span data-translate="teams.type">النوع</span>
+                        </label>
+                        <select id="team-type-filter">
+                            <option value="all" data-translate="teams.all_types">جميع الأنواع</option>
+                            <option value="club">أندية</option>
+                            <option value="national">منتخبات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="team-country-filter">
+                            <i class="fas fa-globe"></i>
+                            <span data-translate="teams.country">البلد</span>
+                        </label>
+                        <select id="team-country-filter">
+                            <option value="all" data-translate="teams.all_countries">جميع الدول</option>
+                            <option value="egypt">مصر</option>
+                            <option value="england">إنجلترا</option>
+                            <option value="spain">إسبانيا</option>
+                            <option value="italy">إيطاليا</option>
+                            <option value="germany">ألمانيا</option>
+                            <option value="france">فرنسا</option>
+                            <option value="saudi-arabia">السعودية</option>
+                            <option value="uae">الإمارات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="team-league-filter">
+                            <i class="fas fa-trophy"></i>
+                            <span data-translate="teams.league">البطولة</span>
+                        </label>
+                        <select id="team-league-filter">
+                            <option value="all" data-translate="teams.all_leagues">جميع البطولات</option>
+                            <option value="premier-league">الدوري الإنجليزي</option>
+                            <option value="la-liga">الدوري الإسباني</option>
+                            <option value="serie-a">الدوري الإيطالي</option>
+                            <option value="bundesliga">الدوري الألماني</option>
+                            <option value="ligue-1">الدوري الفرنسي</option>
+                            <option value="egyptian-premier">الدوري المصري</option>
+                            <option value="champions-league">دوري الأبطال</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="team-status-filter">
+                            <i class="fas fa-chart-line"></i>
+                            <span data-translate="teams.status">الحالة</span>
+                        </label>
+                        <select id="team-status-filter">
+                            <option value="all" data-translate="teams.all_status">جميع الفرق</option>
+                            <option value="active">نشطة</option>
+                            <option value="top">أعلى الفرق</option>
+                            <option value="rising">صاعدة</option>
+                            <option value="legendary">أسطورية</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search-box-teams">
+                    <input type="text" id="team-search" placeholder="ابحث عن فريق...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <!-- === Alphabet Filter === -->
+            <div class="alphabet-filter" id="alphabet-filter">
+                <!-- سيتم تحميل الحروف ديناميكياً -->
+            </div>
+
+            <!-- === Teams Statistics === -->
+            <div class="teams-stats" id="teams-stats">
+                <!-- Stats will be loaded dynamically -->
+            </div>
+
+            <!-- === Featured Teams === -->
+            <section class="featured-teams">
+                <div class="featured-teams-title">
+                    <i class="fas fa-star"></i>
+                    <h2>أبرز الفرق</h2>
+                </div>
+                
+                <div class="featured-teams-grid" id="featured-teams">
+                    <!-- Featured teams will be loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- === Teams Grid View === -->
+            <div class="teams-grid-view active" id="teams-grid-view">
+                <!-- Teams will be loaded dynamically -->
+            </div>
+
+            <!-- === Teams List View === -->
+            <div class="teams-list-view" id="teams-list-view">
+                <table class="teams-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th data-translate="teams.team">الفريق</th>
+                            <th data-translate="teams.country">البلد</th>
+                            <th data-translate="teams.league">البطولة</th>
+                            <th data-translate="teams.founded">التأسيس</th>
+                            <th data-translate="teams.stadium">الملعب</th>
+                            <th data-translate="teams.trophies">البطولات</th>
+                            <th data-translate="teams.value">القيمة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teams-list-body">
+                        <!-- Teams list will be loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- === Pagination === -->
+            <div class="pagination" id="teams-pagination">
+                <!-- Pagination will be loaded dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- === Footer === -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Logo & Description -->
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon small">
+                            <span class="ninety">90</span>
+                            <span class="plus">+</span>
+                        </div>
+                        <div class="footer-brand">
+                            <h3>90+ كورة</h3>
+                            <p data-translate="site.tagline">منصة كرة القدم الشاملة</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        نقدم لك كل ما تحتاجه لمتابعة عالم كرة القدم: نتائج مباشرة، مواعيد مباريات، جداول ترتيب، وأخبار حصرية
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://t.me/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4 data-translate="footer.quick_links">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="navigation.home">الرئيسية</span>
+                        </a></li>
+                        <li><a href="matches.html">
+                            <i class="fas fa-futbol"></i>
+                            <span data-translate="navigation.matches">المباريات</span>
+                        </a></li>
+                        <li><a href="standings.html">
+                            <i class="fas fa-table"></i>
+                            <span data-translate="navigation.standings">الترتيب</span>
+                        </a></li>
+                        <li><a href="leagues.html">
+                            <i class="fas fa-trophy"></i>
+                            <span data-translate="navigation.leagues">البطولات</span>
+                        </a></li>
+                        <li><a href="teams.html">
+                            <i class="fas fa-users"></i>
+                            <span data-translate="navigation.teams">الفرق</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Popular Teams -->
+                <div class="footer-col">
+                    <h4 data-translate="footer.popular_teams">الفرق الشعبية</h4>
+                    <ul class="footer-links">
+                        <li><a href="team-details.html?id=alahly">
+                            <i class="fas fa-futbol"></i>
+                            الأهلي
+                        </a></li>
+                        <li><a href="team-details.html?id=zamalek">
+                            <i class="fas fa-futbol"></i>
+                            الزمالك
+                        </a></li>
+                        <li><a href="team-details.html?id=man-city">
+                            <i class="fas fa-futbol"></i>
+                            مانشستر سيتي
+                        </a></li>
+                        <li><a href="team-details.html?id=liverpool">
+                            <i class="fas fa-futbol"></i>
+                            ليفربول
+                        </a></li>
+                        <li><a href="team-details.html?id=real-madrid">
+                            <i class="fas fa-futbol"></i>
+                            ريال مدريد
+                        </a></li>
+                        <li><a href="team-details.html?id=barcelona">
+                            <i class="fas fa-futbol"></i>
+                            برشلونة
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Newsletter -->
+                <div class="footer-col">
+                    <h4 data-translate="footer.contact_us">اتصل بنا</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> info@90plus.com</p>
+                        <p><i class="fas fa-phone"></i> +20 100 000 0000</p>
+                    </div>
+                    
+                    <div class="newsletter">
+                        <h5 data-translate="footer.newsletter">النشرة الإخبارية</h5>
+                        <p data-translate="footer.newsletter_description">اشترك ليصلك كل جديد</p>
+                        <form class="newsletter-form" id="newsletter-form">
+                            <input type="email" placeholder="بريدك الإلكتروني" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2024 <strong>90+ كورة</strong>. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="footer-links-bottom">
+                    <a href="privacy.html" data-translate="footer.privacy">سياسة الخصوصية</a>
+                    <a href="terms.html" data-translate="footer.terms">شروط الاستخدام</a>
+                    <a href="sitemap.xml" data-translate="footer.sitemap">خريطة الموقع</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- === Notifications Panel === -->
+    <div class="notifications-panel" id="notifications-panel">
+        <div class="notifications-header">
+            <h4 data-translate="notifications.title">الإشعارات</h4>
+            <button class="close-notifications" id="close-notifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notifications-list">
+            <!-- الإشعارات تُحمل ديناميكياً -->
+        </div>
+    </div>
+
+    <!-- === JavaScript Files === -->
+    <script src="main.js"></script>
+    <script src="teams.js"></script>
+    <script src="translations.js"></script>
+    
+    <!-- === Teams Page Specific Script === -->
+    <script>
+        // تهيئة صفحة الفرق
+        class TeamsPage {
+            constructor() {
+                this.currentView = 'grid';
+                this.currentFilter = {
+                    type: 'all',
+                    country: 'all',
+                    league: 'all',
+                    status: 'all'
+                };
+                this.currentLetter = 'all';
+                this.allTeams = [];
+                this.filteredTeams = [];
+                this.init();
+            }
+            
+            init() {
+                this.setupEventListeners();
+                this.loadAlphabetFilter();
+                this.loadTeams();
+                this.loadFeaturedTeams();
+                this.updateStats();
+            }
+            
+            setupEventListeners() {
+                // تغيير طريقة العرض
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const view = btn.dataset.view;
+                        this.changeView(view);
+                    });
+                });
+                
+                // تطبيق الفلترات
+                document.getElementById('team-type-filter')?.addEventListener('change', (e) => {
+                    this.currentFilter.type = e.target.value;
+                    this.applyFilters();
+                });
+                
+                document.getElementById('team-country-filter')?.addEventListener('change', (e) => {
+                    this.currentFilter.country = e.target.value;
+                    this.applyFilters();
+                });
+                
+                document.getElementById('team-league-filter')?.addEventListener('change', (e) => {
+                    this.currentFilter.league = e.target.value;
+                    this.applyFilters();
+                });
+                
+                document.getElementById('team-status-filter')?.addEventListener('change', (e) => {
+                    this.currentFilter.status = e.target.value;
+                    this.applyFilters();
+                });
+                
+                // بحث الفرق
+                document.getElementById('team-search')?.addEventListener('input', (e) => {
+                    this.searchTeams(e.target.value);
+                });
+                
+                // النشرة الإخبارية
+                document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.subscribeNewsletter(e.target);
+                });
+            }
+            
+            loadAlphabetFilter() {
+                const container = document.getElementById('alphabet-filter');
+                if (!container) return;
+                
+                // إضافة زر "الكل"
+                const allButton = document.createElement('button');
+                allButton.className = 'alphabet-letter active';
+                allButton.textContent = 'الكل';
+                allButton.dataset.letter = 'all';
+                allButton.addEventListener('click', () => this.filterByLetter('all'));
+                container.appendChild(allButton);
+                
+                // إضافة الحروف العربية
+                const arabicLetters = 'أبتثجحخدذرزسشصضطظعغفقكلمنهوي';
+                for (let letter of arabicLetters) {
+                    const button = document.createElement('button');
+                    button.className = 'alphabet-letter';
+                    button.textContent = letter;
+                    button.dataset.letter = letter;
+                    button.addEventListener('click', () => this.filterByLetter(letter));
+                    container.appendChild(button);
+                }
+                
+                // إضافة الحروف الإنجليزية
+                const englishLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                for (let letter of englishLetters) {
+                    const button = document.createElement('button');
+                    button.className = 'alphabet-letter';
+                    button.textContent = letter;
+                    button.dataset.letter = letter;
+                    button.addEventListener('click', () => this.filterByLetter(letter));
+                    container.appendChild(button);
+                }
+            }
+            
+            filterByLetter(letter) {
+                // تحديث النشاط على الأزرار
+                document.querySelectorAll('.alphabet-letter').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                const activeButton = document.querySelector(`.alphabet-letter[data-letter="${letter}"]`);
+                if (activeButton) {
+                    activeButton.classList.add('active');
+                }
+                
+                this.currentLetter = letter;
+                this.applyFilters();
+            }
+            
+            async loadTeams() {
+                try {
+                    // محاكاة طلب API
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                    
+                    this.allTeams = this.getSampleTeams();
+                    this.filteredTeams = [...this.allTeams];
+                    
+                    this.renderTeams();
+                    this.updateStats();
+                    
+                } catch (error) {
+                    console.error('Failed to load teams:', error);
+                    this.showError('فشل في تحميل الفرق');
+                }
+            }
+            
+            getSampleTeams() {
+                return [
+                    // فرق مصرية
+                    { id: 1, name: 'الأهلي', type: 'club', country: 'مصر', league: 'الدوري المصري', founded: 1907, stadium: 'ستاد القاهرة', capacity: 75000, trophies: 145, value: '85 مليون €', logo: 'images/teams/alahly.png', status: 'legendary' },
+                    { id: 2, name: 'الزمالك', type: 'club', country: 'مصر', league: 'الدوري المصري', founded: 1911, stadium: 'ستاد القاهرة', capacity: 75000, trophies: 92, value: '45 مليون €', logo: 'images/teams/zamalek.png', status: 'legendary' },
+                    { id: 3, name: 'بيراميدز', type: 'club', country: 'مصر', league: 'الدوري المصري', founded: 2008, stadium: 'السلام', capacity: 30000, trophies: 5, value: '35 مليون €', logo: 'images/teams/pyramids.png', status: 'rising' },
+                    { id: 4, name: 'فاركو', type: 'club', country: 'مصر', league: 'الدوري المصري', founded: 1911, stadium: 'حرس الحدود', capacity: 22000, trophies: 12, value: '15 مليون €', logo: 'images/teams/farco.png', status: 'active' },
+                    
+                    // فرق إنجليزية
+                    { id: 5, name: 'مانشستر سيتي', type: 'club', country: 'إنجلترا', league: 'الدوري الإنجليزي', founded: 1880, stadium: 'القلعة الإلكترونية', capacity: 53400, trophies: 34, value: '1.3 مليار €', logo: 'images/teams/man-city.png', status: 'top' },
+                    { id: 6, name: 'ليفربول', type: 'club', country: 'إنجلترا', league: 'الدوري الإنجليزي', founded: 1892, stadium: 'أنفيلد', capacity: 53394, trophies: 68, value: '1.1 مليار €', logo: 'images/teams/liverpool.png', status: 'top' },
+                    { id: 7, name: 'آرسنال', type: 'club', country: 'إنجلترا', league: 'الدوري الإنجليزي', founded: 1886, stadium: 'الإمارات', capacity: 60704, trophies: 47, value: '1.0 مليار €', logo: 'images/teams/arsenal.png', status: 'top' },
+                    { id: 8, name: 'تشيلسي', type: 'club', country: 'إنجلترا', league: 'الدوري الإنجليزي', founded: 1905, stadium: 'ستامفورد بريدج', capacity: 40834, trophies: 34, value: '950 مليون €', logo: 'images/teams/chelsea.png', status: 'top' },
+                    
+                    // فرق إسبانية
+                    { id: 9, name: 'ريال مدريد', type: 'club', country: 'إسبانيا', league: 'الدوري الإسباني', founded: 1902, stadium: 'سانتياغو برنابيو', capacity: 81044, trophies: 98, value: '1.1 مليار €', logo: 'images/teams/real-madrid.png', status: 'legendary' },
+                    { id: 10, name: 'برشلونة', type: 'club', country: 'إسبانيا', league: 'الدوري الإسباني', founded: 1899, stadium: 'كامب نو', capacity: 99354, trophies: 95, value: '1.0 مليار €', logo: 'images/teams/barcelona.png', status: 'legendary' },
+                    { id: 11, name: 'أتلتيكو مدريد', type: 'club', country: 'إسبانيا', league: 'الدوري الإسباني', founded: 1903, stadium: 'واندا ميتروبوليتانو', capacity: 68456, trophies: 34, value: '650 مليون €', logo: 'images/teams/atletico.png', status: 'top' },
+                    
+                    // فرق إيطالية
+                    { id: 12, name: 'يوفنتوس', type: 'club', country: 'إيطاليا', league: 'الدوري الإيطالي', founded: 1897, stadium: 'اليانز ستاديوم', capacity: 41507, trophies: 70, value: '750 مليون €', logo: 'images/teams/juventus.png', status: 'legendary' },
+                    { id: 13, name: 'إنتر ميلان', type: 'club', country: 'إيطاليا', league: 'الدوري الإيطالي', founded: 1908, stadium: 'جوزيبي مياتزا', capacity: 80018, trophies: 41, value: '600 مليون €', logo: 'images/teams/inter.png', status: 'top' },
+                    { id: 14, name: 'ميلان', type: 'club', country: 'إيطاليا', league: 'الدوري الإيطالي', founded: 1899, stadium: 'سان سيرو', capacity: 80018, trophies: 49, value: '550 مليون €', logo: 'images/teams/milan.png', status: 'top' },
+                    
+                    // فرق ألمانية
+                    { id: 15, name: 'بايرن ميونخ', type: 'club', country: 'ألمانيا', league: 'الدوري الألماني', founded: 1900, stadium: 'أليانز أرينا', capacity: 75000, trophies: 82, value: '900 مليون €', logo: 'images/teams/bayern.png', status: 'legendary' },
+                    { id: 16, name: 'بوروسيا دورتموند', type: 'club', country: 'ألمانيا', league: 'الدوري الألماني', founded: 1909, stadium: 'سيجنال إدونا بارك', capacity: 81365, trophies: 23, value: '650 مليون €', logo: 'images/teams/dortmund.png', status: 'top' },
+                    
+                    // فرق فرنسية
+                    { id: 17, name: 'باريس سان جيرمان', type: 'club', country: 'فرنسا', league: 'الدوري الفرنسي', founded: 1970, stadium: 'بارك دي برينس', capacity: 47929, trophies: 46, value: '950 مليون €', logo: 'images/teams/psg.png', status: 'top' },
+                    
+                    // منتخبات وطنية
+                    { id: 18, name: 'منتخب مصر', type: 'national', country: 'مصر', league: 'منتخبات', founded: 1921, stadium: 'مختلف', capacity: 0, trophies: 7, value: '150 مليون €', logo: 'images/teams/egypt-nt.png', status: 'active' },
+                    { id: 19, name: 'منتخب البرازيل', type: 'national', country: 'البرازيل', league: 'منتخبات', founded: 1914, stadium: 'مختلف', capacity: 0, trophies: 18, value: '1.2 مليار €', logo: 'images/teams/brazil-nt.png', status: 'legendary' },
+                    { id: 20, name: 'منتخب الأرجنتين', type: 'national', country: 'الأرجنتين', league: 'منتخبات', founded: 1893, stadium: 'مختلف', capacity: 0, trophies: 22, value: '900 مليون €', logo: 'images/teams/argentina-nt.png', status: 'top' },
+                    
+                    // فرق عربية أخرى
+                    { id: 21, name: 'الهلال', type: 'club', country: 'السعودية', league: 'الدوري السعودي', founded: 1957, stadium: 'الملك فهد', capacity: 68752, trophies: 66, value: '180 مليون €', logo: 'images/teams/al-hilal.png', status: 'legendary' },
+                    { id: 22, name: 'النصر', type: 'club', country: 'السعودية', league: 'الدوري السعودي', founded: 1955, stadium: 'مرسول بارك', capacity: 25000, trophies: 47, value: '160 مليون €', logo: 'images/teams/al-nassr.png', status: 'top' },
+                    { id: 23, name: 'الاتحاد', type: 'club', country: 'السعودية', league: 'الدوري السعودي', founded: 1927, stadium: 'مدينة الملك عبدالله', capacity: 62045, trophies: 48, value: '140 مليون €', logo: 'images/teams/al-ittihad.png', status: 'top' },
+                    
+                    // فرق أخرى
+                    { id: 24, name: 'أياكس', type: 'club', country: 'هولندا', league: 'الدوري الهولندي', founded: 1900, stadium: 'يوهان كرويف أرينا', capacity: 55500, trophies: 66, value: '350 مليون €', logo: 'images/teams/ajax.png', status: 'legendary' },
+                    { id: 25, name: 'بنفيكا', type: 'club', country: 'البرتغال', league: 'الدوري البرتغالي', founded: 1904, stadium: 'دا لوز', capacity: 64642, trophies: 83, value: '320 مليون €', logo: 'images/teams/benfica.png', status: 'legendary' }
+                ];
+            }
+            
+            applyFilters() {
+                let filtered = [...this.allTeams];
+                
+                // تطبيق فلتر النوع
+                if (this.currentFilter.type !== 'all') {
+                    filtered = filtered.filter(team => team.type === this.currentFilter.type);
+                }
+                
+                // تطبيق فلتر البلد
+                if (this.currentFilter.country !== 'all') {
+                    filtered = filtered.filter(team => team.country === this.currentFilter.country);
+                }
+                
+                // تطبيق فلتر الدوري
+                if (this.currentFilter.league !== 'all') {
+                    filtered = filtered.filter(team => team.league === this.currentFilter.league);
+                }
+                
+                // تطبيق فلتر الحالة
+                if (this.currentFilter.status !== 'all') {
+                    filtered = filtered.filter(team => team.status === this.currentFilter.status);
+                }
+                
+                // تطبيق فلتر الحرف
+                if (this.currentLetter !== 'all') {
+                    filtered = filtered.filter(team => {
+                        const firstLetter = team.name.charAt(0).toUpperCase();
+                        return firstLetter === this.currentLetter;
+                    });
+                }
+                
+                this.filteredTeams = filtered;
+                this.renderTeams();
+                this.updateStats();
+            }
+            
+            searchTeams(query) {
+                if (!query.trim()) {
+                    this.applyFilters();
+                    return;
+                }
+                
+                const searchTerm = query.toLowerCase();
+                this.filteredTeams = this.allTeams.filter(team => 
+                    team.name.toLowerCase().includes(searchTerm) ||
+                    team.country.toLowerCase().includes(searchTerm) ||
+                    team.league.toLowerCase().includes(searchTerm)
+                );
+                
+                this.renderTeams();
+            }
+            
+            changeView(view) {
+                this.currentView = view;
+                
+                // تحديث أزرار العرض
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.view === view) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // إظهار/إخفاء طرق العرض
+                document.getElementById('teams-grid-view').classList.remove('active');
+                document.getElementById('teams-list-view').classList.remove('active');
+                
+                if (view === 'grid') {
+                    document.getElementById('teams-grid-view').classList.add('active');
+                } else {
+                    document.getElementById('teams-list-view').classList.add('active');
+                }
+                
+                this.renderTeams();
+            }
+            
+            renderTeams() {
+                if (this.currentView === 'grid') {
+                    this.renderTeamsGrid();
+                } else {
+                    this.renderTeamsList();
+                }
+                
+                // تحديث الترقيم الصفحي
+                this.updatePagination();
+            }
+            
+            renderTeamsGrid() {
+                const container = document.getElementById('teams-grid-view');
+                if (!container) return;
+                
+                if (this.filteredTeams.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-teams" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                            <i class="fas fa-users" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                            <h3>لا توجد فرق</h3>
+                            <p>لا توجد فرق متطابقة مع فلترات البحث المحددة</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = this.filteredTeams.map(team => this.createTeamCard(team)).join('');
+                
+                // إضافة مستمعي الأحداث
+                container.querySelectorAll('.team-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const teamId = card.dataset.teamId;
+                        window.location.href = `team-details.html?id=${teamId}`;
+                    });
+                });
+            }
+            
+            createTeamCard(team) {
+                return `
+                    <a href="team-details.html?id=${team.id}" class="team-card" data-team-id="${team.id}">
+                        <div class="team-card-header">
+                            <img src="${team.logo}" alt="${team.name}" class="team-logo-card">
+                        </div>
+                        <div class="team-card-body">
+                            <h3>${team.name}</h3>
+                            <p>${team.country}</p>
+                            <div class="team-card-info">
+                                <div class="team-info-item">
+                                    <span class="team-info-label">البطولة:</span>
+                                    <span class="team-info-value">${team.league}</span>
+                                </div>
+                                <div class="team-info-item">
+                                    <span class="team-info-label">التأسيس:</span>
+                                    <span class="team-info-value">${team.founded}</span>
+                                </div>
+                                <div class="team-info-item">
+                                    <span class="team-info-label">الملعب:</span>
+                                    <span class="team-info-value">${team.stadium}</span>
+                                </div>
+                                <div class="team-info-item">
+                                    <span class="team-info-label">البطولات:</span>
+                                    <span class="team-info-value">${team.trophies}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }
+            
+            renderTeamsList() {
+                const container = document.getElementById('teams-list-body');
+                if (!container) return;
+                
+                if (this.filteredTeams.length === 0) {
+                    container.innerHTML = `
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                                <i class="fas fa-users"></i>
+                                <p>لا توجد فرق متطابقة مع فلترات البحث المحددة</p>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = this.filteredTeams.map((team, index) => this.createTeamRow(team, index + 1)).join('');
+                
+                // إضافة مستمعي الأحداث
+                container.querySelectorAll('.team-list-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const teamId = item.closest('tr').dataset.teamId;
+                        window.location.href = `team-details.html?id=${teamId}`;
+                    });
+                });
+            }
+            
+            createTeamRow(team, index) {
+                return `
+                    <tr data-team-id="${team.id}">
+                        <td>${index}</td>
+                        <td>
+                            <div class="team-list-item">
+                                <img src="${team.logo}" alt="${team.name}" class="team-logo-small">
+                                <span class="team-name-list">${team.name}</span>
+                            </div>
+                        </td>
+                        <td>${team.country}</td>
+                        <td>${team.league}</td>
+                        <td>${team.founded}</td>
+                        <td>${team.stadium}</td>
+                        <td>${team.trophies}</td>
+                        <td>${team.value}</td>
+                    </tr>
+                `;
+            }
+            
+            async loadFeaturedTeams() {
+                try {
+                    // محاكاة طلب API للفرق المميزة
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                    
+                    const featuredTeams = [
+                        {
+                            id: 1,
+                            name: 'الأهلي',
+                            logo: 'images/teams/alahly.png',
+                            country: 'مصر',
+                            trophies: 145,
+                            value: '85 مليون €',
+                            description: 'النادي الأكثر تتويجاً في أفريقيا'
+                        },
+                        {
+                            id: 5,
+                            name: 'مانشستر سيتي',
+                            logo: 'images/teams/man-city.png',
+                            country: 'إنجلترا',
+                            trophies: 34,
+                            value: '1.3 مليار €',
+                            description: 'بطل الدوري الإنجليزي'
+                        },
+                        {
+                            id: 9,
+                            name: 'ريال مدريد',
+                            logo: 'images/teams/real-madrid.png',
+                            country: 'إسبانيا',
+                            trophies: 98,
+                            value: '1.1 مليار €',
+                            description: 'ملك أوروبا'
+                        },
+                        {
+                            id: 18,
+                            name: 'منتخب مصر',
+                            logo: 'images/teams/egypt-nt.png',
+                            country: 'مصر',
+                            trophies: 7,
+                            value: '150 مليون €',
+                            description: 'منتخب الفراعنة'
+                        }
+                    ];
+                    
+                    this.renderFeaturedTeams(featuredTeams);
+                    
+                } catch (error) {
+                    console.error('Failed to load featured teams:', error);
+                }
+            }
+            
+            renderFeaturedTeams(teams) {
+                const container = document.getElementById('featured-teams');
+                if (!container) return;
+                
+                container.innerHTML = teams.map(team => this.createFeaturedTeamCard(team)).join('');
+                
+                // إضافة مستمعي الأحداث
+                container.querySelectorAll('.featured-team-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const teamId = card.dataset.teamId;
+                        window.location.href = `team-details.html?id=${teamId}`;
+                    });
+                });
+            }
+            
+            createFeaturedTeamCard(team) {
+                return `
+                    <a href="team-details.html?id=${team.id}" class="featured-team-card" data-team-id="${team.id}">
+                        <div class="featured-team-header">
+                            <img src="${team.logo}" alt="${team.name}" class="featured-team-logo">
+                            <h3>${team.name}</h3>
+                        </div>
+                        <div class="featured-team-body">
+                            <div class="featured-team-country">${team.country}</div>
+                            <p style="text-align: center; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">${team.description}</p>
+                            <div class="featured-team-stats">
+                                <div class="stat-item-small">
+                                    <span class="stat-number-small">${team.trophies}</span>
+                                    <span class="stat-label-small">بطولة</span>
+                                </div>
+                                <div class="stat-item-small">
+                                    <span class="stat-number-small">${team.value}</span>
+                                    <span class="stat-label-small">القيمة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            }
+            
+            updateStats() {
+                const statsContainer = document.getElementById('teams-stats');
+                if (!statsContainer) return;
+                
+                const totalTeams = this.filteredTeams.length;
+                const clubs = this.filteredTeams.filter(team => team.type === 'club').length;
+                const nationalTeams = this.filteredTeams.filter(team => team.type === 'national').length;
+                const totalTrophies = this.filteredTeams.reduce((sum, team) => sum + parseInt(team.trophies), 0);
+                const avgTrophies = totalTeams > 0 ? (totalTrophies / totalTeams).toFixed(1) : 0;
+                
+                statsContainer.innerHTML = `
+                    <div class="team-stat-card">
+                        <div class="team-stat-number">${totalTeams}</div>
+                        <div class="team-stat-label">إجمالي الفرق</div>
+                    </div>
+                    <div class="team-stat-card">
+                        <div class="team-stat-number">${clubs}</div>
+                        <div class="team-stat-label">أندية</div>
+                    </div>
+                    <div class="team-stat-card">
+                        <div class="team-stat-number">${nationalTeams}</div>
+                        <div class="team-stat-label">منتخبات</div>
+                    </div>
+                    <div class="team-stat-card">
+                        <div class="team-stat-number">${totalTrophies}</div>
+                        <div class="team-stat-label">إجمالي البطولات</div>
+                    </div>
+                    <div class="team-stat-card">
+                        <div class="team-stat-number">${avgTrophies}</div>
+                        <div class="team-stat-label">متوسط البطولات</div>
+                    </div>
+                `;
+            }
+            
+            updatePagination() {
+                // يمكن إضافة ترقيم الصفحات هنا
+                // لاحظ: في هذا المثال، نعرض جميع النتائج في صفحة واحدة
+            }
+            
+            subscribeNewsletter(form) {
+                const emailInput = form.querySelector('input[type="email"]');
+                const email = emailInput.value.trim();
+                
+                if (!this.isValidEmail(email)) {
+                    this.showNotification('يرجى إدخال بريد إلكتروني صحيح', 'error');
+                    return;
+                }
+                
+                // محاكاة الإرسال
+                emailInput.disabled = true;
+                form.querySelector('button').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                
+                setTimeout(() => {
+                    this.showNotification('شكراً على اشتراكك في النشرة الإخبارية!', 'success');
+                    form.reset();
+                    emailInput.disabled = false;
+                    form.querySelector('button').innerHTML = '<i class="fas fa-paper-plane"></i>';
+                }, 1500);
+            }
+            
+            isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            showNotification(message, type = 'info') {
+                // تنفيذ بسيط للإشعارات
+                alert(`${type.toUpperCase()}: ${message}`);
+            }
+            
+            showError(message) {
+                this.showNotification(message, 'error');
+            }
+        }
+        
+        // تهيئة الصفحة عند تحميل DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            window.teamsPage = new TeamsPage();
+        });
+    </script>
+</body>
+</html>

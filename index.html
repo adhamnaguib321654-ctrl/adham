@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- === Meta Tags الأساسية === -->
+    <title>90+ كورة | نتائج مباشرة، مواعيد مباريات، جداول ترتيب</title>
+    <meta name="description" content="تابع نتائج المباريات المباشرة، جداول الترتيب، مواعيد المباريات، وأخبار كرة القدم من كل الدوريات العالمية والعربية - 90+ كورة">
+    <meta name="keywords" content="مباريات اليوم, نتائج مباشرة كرة القدم, جدول الدوري, كرة قدم, 90+, كورة, نتائج المباريات, مواعيد المباريات">
+    <meta name="author" content="90+ كورة">
+    
+    <!-- === Open Graph Tags === -->
+    <meta property="og:title" content="90+ كورة - منصة كرة القدم الشاملة">
+    <meta property="og:description" content="تابع كل مباريات كرة القدم المباشرة والنتائج وجداول الترتيب">
+    <meta property="og:image" content="https://90plus.com/images/og-image.jpg">
+    <meta property="og:url" content="https://90plus.com">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    
+    <!-- === Twitter Cards === -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="90+ كورة">
+    <meta name="twitter:description" content="منصة كرة القدم المتكاملة">
+    <meta name="twitter:image" content="https://90plus.com/images/twitter-card.jpg">
+    
+    <!-- === Structured Data (JSON-LD) === -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "90+ كورة",
+        "url": "https://90plus.com",
+        "description": "منصة شاملة لمتابعة كرة القدم العالمية والعربية",
+        "publisher": {
+            "@type": "Organization",
+            "name": "90+ كورة",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://90plus.com/images/logos/logo.png"
+            }
+        },
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://90plus.com/search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SportsOrganization",
+        "name": "90+ كورة",
+        "url": "https://90plus.com",
+        "sport": "كرة القدم",
+        "description": "منصة كرة القدم الشاملة للنتائج المباشرة والمواعيد والترتيب"
+    }
+    </script>
+    
+    <!-- === CSS Files === -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    
+    <!-- === Fonts & Icons === -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- === Favicon === -->
+    <link rel="icon" type="image/x-icon" href="images/logos/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/logos/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- === Language Alternates === -->
+    <link rel="alternate" hreflang="ar" href="https://90plus.com/">
+    <link rel="alternate" hreflang="en" href="https://90plus.com/en/">
+    <link rel="alternate" hreflang="es" href="https://90plus.com/es/">
+    <link rel="alternate" hreflang="fr" href="https://90plus.com/fr/">
+    <link rel="alternate" hreflang="x-default" href="https://90plus.com/">
+</head>
+<body class="dark-mode">
+    <!-- === Loading Screen === -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="ball"></div>
+            <div class="ball"></div>
+            <div class="ball"></div>
+            <div class="logo-loader">90+</div>
+        </div>
+    </div>
+
+    <!-- === Header === -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <!-- Logo Area -->
+                <div class="logo-area">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">
+                            <span class="ninety">90</span>
+                            <span class="plus">+</span>
+                        </div>
+                        <div class="logo-text">
+                            <span class="main-text">90+ كورة</span>
+                            <span class="sub-text">كل ما تحتاجه في عالم كرة القدم</span>
+                        </div>
+                    </a>
+                    
+                    <!-- Live Counter -->
+                    <div class="live-counter">
+                        <span class="live-dot"></span>
+                        <span class="live-text" data-translate="matches.live_now">مباشر الآن</span>
+                        <span class="live-number" id="live-count">5</span>
+                    </div>
+                </div>
+
+                <!-- Main Navigation -->
+                <nav class="main-nav">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link active">
+                            <i class="fas fa-home"></i> 
+                            <span data-translate="navigation.home">الرئيسية</span>
+                        </a></li>
+                        <li><a href="matches.html" class="nav-link">
+                            <i class="fas fa-futbol"></i> 
+                            <span data-translate="navigation.matches">المباريات</span>
+                        </a></li>
+                        <li><a href="standings.html" class="nav-link">
+                            <i class="fas fa-table"></i> 
+                            <span data-translate="navigation.standings">الترتيب</span>
+                        </a></li>
+                        <li><a href="leagues.html" class="nav-link">
+                            <i class="fas fa-trophy"></i> 
+                            <span data-translate="navigation.leagues">البطولات</span>
+                        </a></li>
+                        <li><a href="teams.html" class="nav-link">
+                            <i class="fas fa-users"></i> 
+                            <span data-translate="navigation.teams">الفرق</span>
+                        </a></li>
+                    </ul>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <button class="lang-btn" id="lang-toggle">
+                            <i class="fas fa-globe"></i>
+                            <span data-translate="language.arabic">العربية</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="lang-dropdown" id="lang-dropdown">
+                            <a href="#" data-lang="ar">🇸🇦 العربية</a>
+                            <a href="#" data-lang="en">🇺🇸 English</a>
+                            <a href="#" data-lang="es">🇪🇸 Español</a>
+                            <a href="#" data-lang="fr">🇫🇷 Français</a>
+                        </div>
+                    </div>
+
+                    <!-- Timezone Display -->
+                    <div class="timezone-display">
+                        <i class="fas fa-clock"></i>
+                        <span id="current-time">--:--</span>
+                        <small id="user-timezone"></small>
+                    </div>
+
+                    <!-- Notification Button -->
+                    <button class="notification-btn" id="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- === Mobile Menu === -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo-mobile">
+                <span class="ninety">90</span>
+                <span class="plus">+</span>
+            </div>
+            <button class="close-menu" id="close-menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link active">
+                <i class="fas fa-home"></i> 
+                <span data-translate="navigation.home">الرئيسية</span>
+            </a>
+            <a href="matches.html" class="mobile-nav-link">
+                <i class="fas fa-futbol"></i> 
+                <span data-translate="navigation.matches">المباريات</span>
+            </a>
+            <a href="standings.html" class="mobile-nav-link">
+                <i class="fas fa-table"></i> 
+                <span data-translate="navigation.standings">الترتيب</span>
+            </a>
+            <a href="leagues.html" class="mobile-nav-link">
+                <i class="fas fa-trophy"></i> 
+                <span data-translate="navigation.leagues">البطولات</span>
+            </a>
+            <a href="teams.html" class="mobile-nav-link">
+                <i class="fas fa-users"></i> 
+                <span data-translate="navigation.teams">الفرق</span>
+            </a>
+        </nav>
+        
+        <div class="mobile-actions">
+            <div class="mobile-lang">
+                <select id="mobile-lang-select">
+                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="en">🇺🇸 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- === Main Content === -->
+    <main class="main-content">
+        <!-- === Hero Section === -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="hero-highlight">90+ كورة</span>
+                        <br>
+                        <span class="hero-subtitle" data-translate="site.tagline">منصة كرة القدم الشاملة</span>
+                    </h1>
+                    <p class="hero-description">
+                        تابع المباريات المباشرة، النتائج الفورية، جداول الترتيب، وأخبار كرة القدم من كل أنحاء العالم في مكان واحد
+                    </p>
+                    
+                    <!-- Quick Filters -->
+                    <div class="quick-filters">
+                        <button class="filter-btn active" data-filter="today">
+                            <i class="far fa-calendar-day"></i>
+                            <span data-translate="matches.today">اليوم</span>
+                        </button>
+                        <button class="filter-btn" data-filter="live">
+                            <i class="fas fa-play-circle"></i>
+                            <span data-translate="matches.live_now">مباشر</span>
+                        </button>
+                        <button class="filter-btn" data-filter="upcoming">
+                            <i class="far fa-clock"></i>
+                            <span data-translate="matches.upcoming">قادمة</span>
+                        </button>
+                        <button class="filter-btn" data-filter="finished">
+                            <i class="fas fa-flag-checkered"></i>
+                            <span data-translate="matches.finished">منتهية</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === Today's Matches === -->
+        <section class="section matches-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span data-translate="matches.today">مباريات اليوم</span>
+                        <span class="date-display" id="today-date"></span>
+                    </h2>
+                    <div class="section-actions">
+                        <button class="action-btn" id="prev-day">
+                            <i class="fas fa-chevron-right"></i>
+                            <span data-translate="matches.yesterday">الأمس</span>
+                        </button>
+                        <button class="action-btn" id="next-day">
+                            <span data-translate="matches.tomorrow">غداً</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Matches Grid -->
+                <div class="matches-grid" id="matches-container">
+                    <!-- المباريات تُحمل ديناميكياً عبر JavaScript -->
+                </div>
+
+                <!-- View All Matches -->
+                <div class="view-all-container">
+                    <a href="matches.html" class="cta-button">
+                        <i class="fas fa-list"></i>
+                        <span data-translate="actions.view_all">مشاهدة كل المباريات</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- === Live Matches Section === -->
+        <section class="section live-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title live-title">
+                        <span class="live-indicator"></span>
+                        <span data-translate="matches.live_now">المباريات المباشرة</span>
+                    </h2>
+                    <div class="live-update">
+                        <span data-translate="matches.last_update">آخر تحديث:</span>
+                        <span id="last-update">--:--</span>
+                    </div>
+                </div>
+
+                <div class="live-matches-container" id="live-matches-container">
+                    <!-- المباريات المباشرة تُحمل ديناميكياً -->
+                </div>
+            </div>
+        </section>
+
+        <!-- === Top Leagues === -->
+        <section class="section leagues-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-trophy"></i>
+                        <span data-translate="navigation.leagues">أهم البطولات</span>
+                    </h2>
+                </div>
+
+                <div class="leagues-grid">
+                    <!-- World Leagues -->
+                    <div class="league-category">
+                        <h3 class="category-title">🌍 العالمية</h3>
+                        <div class="league-cards">
+                            <a href="league-details.html?id=world-cup" class="league-card">
+                                <div class="league-logo">
+                                    <img src="images/leagues/world-cup.png" alt="كأس العالم">
+                                </div>
+                                <div class="league-info">
+                                    <h4 data-translate="leagues.world_cup">كأس العالم</h4>
+                                    <p>FIFA World Cup</p>
+                                    <span class="league-status active">مستمر</span>
+                                </div>
+                            </a>
+
+                            <a href="league-details.html?id=champions-league" class="league-card">
+                                <div class="league-logo">
+                                    <img src="images/leagues/champions-league.png" alt="دوري الأبطال">
+                                </div>
+                                <div class="league-info">
+                                    <h4 data-translate="leagues.champions_league">دوري أبطال أوروبا</h4>
+                                    <p>UEFA Champions League</p>
+                                    <span class="league-status upcoming">قريباً</span>
+                                </div>
+                            </a>
+
+                            <a href="league-details.html?id=europa-league" class="league-card">
+                                <div class="league-logo">
+                                    <img src="images/leagues/europa-league.png" alt="الدوري الأوروبي">
+                                </div>
+                                <div class="league-info">
+                                    <h4 data-translate="leagues.europa_league">الدوري الأوروبي</h4>
+                                    <p>UEFA Europa League</p>
+                                    <span class="league-status active">مستمر</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Egyptian Leagues -->
+                    <div class="league-category">
+                        <h3 class="category-title">🇪🇬 مصر</h3>
+                        <div class="league-cards">
+                            <a href="league-details.html?id=egyptian-premier" class="league-card">
+                                <div class="league-logo">
+                                    <img src="images/leagues/egyptian-premier.png" alt="الدوري المصري">
+                                </div>
+                                <div class="league-info">
+                                    <h4 data-translate="leagues.egyptian_premier">الدوري المصري الممتاز</h4>
+                                    <p>Egyptian Premier League</p>
+                                    <span class="league-status active">مستمر</span>
+                                </div>
+                            </a>
+
+                            <a href="league-details.html?id=egypt-cup" class="league-card">
+                                <div class="league-logo">
+                                    <img src="images/leagues/egypt-cup.png" alt="كأس مصر">
+                                </div>
+                                <div class="league-info">
+                                    <h4 data-translate="leagues.egypt_cup">كأس مصر</h4>
+                                    <p>Egypt Cup</p>
+                                    <span class="league-status finished">منتهي</span>
+                                </div>
+                            </a>
+
+                            <a href="league-details.html?id=egypt-super" class="league-card">
+                                <div class="league-logo">
+                                    <img src="images/leagues/egypt-super.png" alt="السوبر المصري">
+                                </div>
+                                <div class="league-info">
+                                    <h4 data-translate="leagues.egypt_super">السوبر المصري</h4>
+                                    <p>Egypt Super Cup</p>
+                                    <span class="league-status upcoming">قريباً</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- European Leagues -->
+                    <div class="league-category">
+                        <h3 class="category-title">🇪🇺 أوروبا</h3>
+                        <div class="league-cards">
+                            <a href="league-details.html?id=premier-league" class="league-card">
+                                <div class="league-logo">
+                                    <img src="images/leagues/premier-league.png" alt="الدوري الإنجليزي">
+                                </div>
+                                <div class="league-info">
+                                    <h4 data-translate="leagues.premier_league">الدوري الإنجليزي</h4>
+                                    <p>Premier League</p>
+                                    <span class="league-status active">مستمر</span>
+                                </div>
+                            </a>
+
+                            <a href="league-details.html?id=la-liga" class="league-card">
+                                <div class="league-logo">
+                                    <img src="images/leagues/la-liga.png" alt="الدوري الإسباني">
+                                </div>
+                                <div class="league-info">
+                                    <h4 data-translate="leagues.la_liga">الدوري الإسباني</h4>
+                                    <p>La Liga</p>
+                                    <span class="league-status active">مستمر</span>
+                                </div>
+                            </a>
+
+                            <a href="league-details.html?id=serie-a" class="league-card">
+                                <div class="league-logo">
+                                    <img src="images/leagues/serie-a.png" alt="الدوري الإيطالي">
+                                </div>
+                                <div class="league-info">
+                                    <h4 data-translate="leagues.serie_a">الدوري الإيطالي</h4>
+                                    <p>Serie A</p>
+                                    <span class="league-status active">مستمر</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="view-all-container mt-4">
+                    <a href="leagues.html" class="cta-button secondary">
+                        <i class="fas fa-trophy"></i>
+                        <span data-translate="actions.view_all_leagues">مشاهدة كل البطولات</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- === Standings Preview === -->
+        <section class="section standings-preview">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-table"></i>
+                        <span data-translate="navigation.standings">جدول الترتيب</span>
+                    </h2>
+                    <div class="league-select">
+                        <select id="standings-league-select">
+                            <option value="premier-league">الدوري الإنجليزي</option>
+                            <option value="la-liga">الدوري الإسباني</option>
+                            <option value="serie-a">الدوري الإيطالي</option>
+                            <option value="bundesliga">الدوري الألماني</option>
+                            <option value="ligue-1">الدوري الفرنسي</option>
+                            <option value="egyptian-premier">الدوري المصري</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="standings-table-container">
+                    <table class="standings-table" id="standings-table">
+                        <thead>
+                            <tr>
+                                <th class="pos">#</th>
+                                <th class="team" data-translate="standings.team">الفريق</th>
+                                <th data-translate="standings.played">ل</th>
+                                <th data-translate="standings.won">ف</th>
+                                <th data-translate="standings.drawn">ت</th>
+                                <th data-translate="standings.lost">خ</th>
+                                <th data-translate="standings.goals_for">له</th>
+                                <th data-translate="standings.goals_against">ع</th>
+                                <th data-translate="standings.goal_difference">ف</th>
+                                <th class="points" data-translate="standings.points">ن</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standings-body">
+                            <!-- البيانات تُحمل ديناميكياً -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="view-all-container mt-4">
+                    <a href="standings.html" class="cta-button secondary">
+                        <i class="fas fa-expand"></i>
+                        <span data-translate="actions.view_all_standings">مشاهدة كل الجداول</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- === Featured Teams === -->
+        <section class="section teams-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-users"></i>
+                        <span data-translate="navigation.teams">أبرز الفرق</span>
+                    </h2>
+                </div>
+
+                <div class="teams-grid" id="teams-container">
+                    <!-- الفرق تُحمل ديناميكياً -->
+                </div>
+
+                <div class="view-all-container mt-4">
+                    <a href="teams.html" class="cta-button secondary">
+                        <i class="fas fa-users"></i>
+                        <span data-translate="actions.view_all_teams">مشاهدة كل الفرق</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- === Footer === -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Logo & Description -->
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon small">
+                            <span class="ninety">90</span>
+                            <span class="plus">+</span>
+                        </div>
+                        <div class="footer-brand">
+                            <h3>90+ كورة</h3>
+                            <p data-translate="site.tagline">منصة كرة القدم الشاملة</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        نقدم لك كل ما تحتاجه لمتابعة عالم كرة القدم: نتائج مباشرة، مواعيد مباريات، جداول ترتيب، وأخبار حصرية
+                    </p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://t.me/90plus" class="social-link" target="_blank">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4 data-translate="footer.quick_links">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="navigation.home">الرئيسية</span>
+                        </a></li>
+                        <li><a href="matches.html">
+                            <i class="fas fa-futbol"></i>
+                            <span data-translate="navigation.matches">المباريات</span>
+                        </a></li>
+                        <li><a href="standings.html">
+                            <i class="fas fa-table"></i>
+                            <span data-translate="navigation.standings">الترتيب</span>
+                        </a></li>
+                        <li><a href="leagues.html">
+                            <i class="fas fa-trophy"></i>
+                            <span data-translate="navigation.leagues">البطولات</span>
+                        </a></li>
+                        <li><a href="teams.html">
+                            <i class="fas fa-users"></i>
+                            <span data-translate="navigation.teams">الفرق</span>
+                        </a></li>
+                        <li><a href="news.html">
+                            <i class="far fa-newspaper"></i>
+                            <span data-translate="navigation.news">الأخبار</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Popular Leagues -->
+                <div class="footer-col">
+                    <h4 data-translate="footer.popular_leagues">الدوريات الشعبية</h4>
+                    <ul class="footer-links">
+                        <li><a href="league-details.html?id=premier-league">
+                            <i class="fas fa-futbol"></i>
+                            الدوري الإنجليزي
+                        </a></li>
+                        <li><a href="league-details.html?id=la-liga">
+                            <i class="fas fa-futbol"></i>
+                            الدوري الإسباني
+                        </a></li>
+                        <li><a href="league-details.html?id=serie-a">
+                            <i class="fas fa-futbol"></i>
+                            الدوري الإيطالي
+                        </a></li>
+                        <li><a href="league-details.html?id=bundesliga">
+                            <i class="fas fa-futbol"></i>
+                            الدوري الألماني
+                        </a></li>
+                        <li><a href="league-details.html?id=ligue-1">
+                            <i class="fas fa-futbol"></i>
+                            الدوري الفرنسي
+                        </a></li>
+                        <li><a href="league-details.html?id=egyptian-premier">
+                            <i class="fas fa-futbol"></i>
+                            الدوري المصري
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Newsletter -->
+                <div class="footer-col">
+                    <h4 data-translate="footer.contact_us">اتصل بنا</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> info@90plus.com</p>
+                        <p><i class="fas fa-phone"></i> +20 100 000 0000</p>
+                    </div>
+                    
+                    <div class="newsletter">
+                        <h5 data-translate="footer.newsletter">النشرة الإخبارية</h5>
+                        <p data-translate="footer.newsletter_description">اشترك ليصلك كل جديد</p>
+                        <form class="newsletter-form" id="newsletter-form">
+                            <input type="email" placeholder="بريدك الإلكتروني" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>© 2024 <strong>90+ كورة</strong>. جميع الحقوق محفوظة.</p>
+                </div>
+                <div class="footer-links-bottom">
+                    <a href="privacy.html" data-translate="footer.privacy">سياسة الخصوصية</a>
+                    <a href="terms.html" data-translate="footer.terms">شروط الاستخدام</a>
+                    <a href="sitemap.xml" data-translate="footer.sitemap">خريطة الموقع</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- === Notifications Panel === -->
+    <div class="notifications-panel" id="notifications-panel">
+        <div class="notifications-header">
+            <h4 data-translate="notifications.title">الإشعارات</h4>
+            <button class="close-notifications" id="close-notifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notifications-list">
+            <!-- الإشعارات تُحمل ديناميكياً -->
+        </div>
+    </div>
+
+    <!-- === Back to Top Button === -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- === JavaScript Files === -->
+    <script src="main.js"></script>
+    <script src="matches.js"></script>
+    <script src="standings.js"></script>
+    <script src="leagues.js"></script>
+    <script src="teams.js"></script>
+    <script src="translations.js"></script>
+    
+    <!-- === Home Page Specific Script === -->
+    <script>
+        // تهيئة الصفحة الرئيسية
+        document.addEventListener('DOMContentLoaded', function() {
+            // إخفاء شاشة التحميل بعد تحميل الصفحة
+            window.addEventListener('load', function() {
+                setTimeout(() => {
+                    const loadingScreen = document.getElementById('loading-screen');
+                    if (loadingScreen) {
+                        loadingScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                        }, 500);
+                    }
+                }, 1000);
+            });
+            
+            // تهيئة التنقل بين الأيام
+            setupDateNavigation();
+            
+            // تهيئة فلترات المباريات
+            setupMatchFilters();
+            
+            // تهيئة زر الرجوع للأعلى
+            setupBackToTop();
+            
+            // تهيئة نموذج النشرة الإخبارية
+            setupNewsletter();
+            
+            // تحميل البيانات الأولية
+            loadInitialData();
+        });
+        
+        function setupDateNavigation() {
+            const prevDayBtn = document.getElementById('prev-day');
+            const nextDayBtn = document.getElementById('next-day');
+            const todayDate = document.getElementById('today-date');
+            
+            if (todayDate) {
+                const today = new Date();
+                todayDate.textContent = today.toLocaleDateString('ar-EG', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            }
+            
+            if (prevDayBtn) {
+                prevDayBtn.addEventListener('click', function() {
+                    // الانتقال ليوم سابق
+                    console.log('اليوم السابق');
+                    // هنا سيتم تحميل مباريات اليوم السابق
+                });
+            }
+            
+            if (nextDayBtn) {
+                nextDayBtn.addEventListener('click', function() {
+                    // الانتقال ليوم تالي
+                    console.log('اليوم التالي');
+                    // هنا سيتم تحميل مباريات اليوم التالي
+                });
+            }
+        }
+        
+        function setupMatchFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    // إضافة النشاط للزر المختار
+                    this.classList.add('active');
+                    
+                    // تطبيق الفلتر
+                    const filter = this.dataset.filter;
+                    filterMatches(filter);
+                });
+            });
+        }
+        
+        function filterMatches(filter) {
+            const matchCards = document.querySelectorAll('.match-card');
+            matchCards.forEach(card => {
+                switch(filter) {
+                    case 'today':
+                        card.style.display = 'block';
+                        break;
+                    case 'live':
+                        card.style.display = card.classList.contains('live') ? 'block' : 'none';
+                        break;
+                    case 'upcoming':
+                        card.style.display = card.classList.contains('upcoming') ? 'block' : 'none';
+                        break;
+                    case 'finished':
+                        card.style.display = card.classList.contains('finished') ? 'block' : 'none';
+                        break;
+                }
+            });
+        }
+        
+        function setupBackToTop() {
+            const backToTopBtn = document.getElementById('back-to-top');
+            
+            if (backToTopBtn) {
+                window.addEventListener('scroll', function() {
+                    if (window.pageYOffset > 300) {
+                        backToTopBtn.classList.add('show');
+                    } else {
+                        backToTopBtn.classList.remove('show');
+                    }
+                });
+                
+                backToTopBtn.addEventListener('click', function() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        }
+        
+        function setupNewsletter() {
+            const newsletterForm = document.getElementById('newsletter-form');
+            
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const emailInput = this.querySelector('input[type="email"]');
+                    const email = emailInput.value.trim();
+                    
+                    if (!isValidEmail(email)) {
+                        showNotification('يرجى إدخال بريد إلكتروني صحيح', 'error');
+                        return;
+                    }
+                    
+                    // محاكاة إرسال النموذج
+                    emailInput.disabled = true;
+                    this.querySelector('button').innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                    
+                    setTimeout(() => {
+                        showNotification('شكراً على اشتراكك في النشرة الإخبارية!', 'success');
+                        newsletterForm.reset();
+                        emailInput.disabled = false;
+                        this.querySelector('button').innerHTML = '<i class="fas fa-paper-plane"></i>';
+                    }, 1500);
+                });
+            }
+        }
+        
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function loadInitialData() {
+            // هنا سيتم تحميل البيانات الأولية
+            // مثل المباريات، الترتيب، الفرق، إلخ.
+            
+            // تحديث عداد المباريات المباشرة
+            updateLiveCounter();
+            
+            // تحميل عينة من المباريات
+            loadSampleMatches();
+            
+            // تحميل عينة من الترتيب
+            loadSampleStandings();
+            
+            // تحميل عينة من الفرق
+            loadSampleTeams();
+        }
+        
+        function updateLiveCounter() {
+            const liveCountElement = document.getElementById('live-count');
+            if (liveCountElement) {
+                // هنا سيتم جلب العدد الحقيقي من API
+                liveCountElement.textContent = '5';
+            }
+        }
+        
+        function loadSampleMatches() {
+            const matchesContainer = document.getElementById('matches-container');
+            if (!matchesContainer) return;
+            
+            const sampleMatches = [
+                {
+                    id: 1,
+                    league: 'الدوري الإنجليزي الممتاز',
+                    leagueLogo: 'images/leagues/premier-league.png',
+                    homeTeam: 'مانشستر سيتي',
+                    awayTeam: 'ليفربول',
+                    homeLogo: 'images/teams/man-city.png',
+                    awayLogo: 'images/teams/liverpool.png',
+                    homeScore: 2,
+                    awayScore: 1,
+                    status: 'finished',
+                    minute: '90',
+                    time: '20:00',
+                    stadium: 'القلعة الإلكترونية'
+                },
+                {
+                    id: 2,
+                    league: 'الدوري الإسباني',
+                    leagueLogo: 'images/leagues/la-liga.png',
+                    homeTeam: 'ريال مدريد',
+                    awayTeam: 'برشلونة',
+                    homeLogo: 'images/teams/real-madrid.png',
+                    awayLogo: 'images/teams/barcelona.png',
+                    homeScore: 0,
+                    awayScore: 0,
+                    status: 'live',
+                    minute: '65',
+                    time: '22:00',
+                    stadium: 'سانتياغو برنابيو'
+                },
+                {
+                    id: 3,
+                    league: 'الدوري المصري',
+                    leagueLogo: 'images/leagues/egyptian-premier.png',
+                    homeTeam: 'الأهلي',
+                    awayTeam: 'الزمالك',
+                    homeLogo: 'images/teams/alahly.png',
+                    awayLogo: 'images/teams/zamalek.png',
+                    homeScore: 3,
+                    awayScore: 1,
+                    status: 'finished',
+                    minute: '90',
+                    time: '21:00',
+                    stadium: 'ستاد القاهرة'
+                }
+            ];
+            
+            matchesContainer.innerHTML = sampleMatches.map(match => `
+                <div class="match-card ${match.status}">
+                    <div class="match-header">
+                        <div class="match-league">
+                            <img src="${match.leagueLogo}" alt="${match.league}" class="league-logo">
+                            <span class="league-name">${match.league}</span>
+                        </div>
+                        <div class="match-status">
+                            <span class="status-badge ${match.status}-badge">
+                                <i class="fas fa-circle"></i> ${getStatusText(match.status)}
+                            </span>
+                            ${match.status === 'live' ? `<span class="match-minute">${match.minute}'</span>` : ''}
+                        </div>
+                    </div>
+                    
+                    <div class="match-body">
+                        <div class="team home-team">
+                            <img src="${match.homeLogo}" alt="${match.homeTeam}" class="team-logo">
+                            <span class="team-name">${match.homeTeam}</span>
+                        </div>
+                        
+                        <div class="match-score">
+                            <span class="score">${match.homeScore}</span>
+                            <span class="divider">-</span>
+                            <span class="score">${match.awayScore}</span>
+                        </div>
+                        
+                        <div class="team away-team">
+                            <img src="${match.awayLogo}" alt="${match.awayTeam}" class="team-logo">
+                            <span class="team-name">${match.awayTeam}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="match-footer">
+                        <div class="match-info">
+                            <span class="match-time">
+                                <i class="far fa-clock"></i> ${match.time}
+                            </span>
+                            <span class="match-stadium">
+                                <i class="fas fa-stadium"></i> ${match.stadium}
+                            </span>
+                        </div>
+                        <a href="match-details.html?id=${match.id}" class="match-details-btn">
+                            <i class="fas fa-info-circle"></i> التفاصيل
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function getStatusText(status) {
+            const statusMap = {
+                'live': 'مباشر',
+                'upcoming': 'قادمة',
+                'finished': 'منتهية',
+                'halftime': 'شوط أول',
+                'postponed': 'مؤجلة',
+                'cancelled': 'ملغاة'
+            };
+            return statusMap[status] || status;
+        }
+        
+        function loadSampleStandings() {
+            const standingsBody = document.getElementById('standings-body');
+            if (!standingsBody) return;
+            
+            const sampleStandings = [
+                { position: 1, team: 'مانشستر سيتي', played: 20, won: 15, drawn: 3, lost: 2, gf: 52, ga: 18, gd: 34, points: 48, form: 'WWWWD' },
+                { position: 2, team: 'ليفربول', played: 20, won: 14, drawn: 4, lost: 2, gf: 48, ga: 20, gd: 28, points: 46, form: 'WWDLW' },
+                { position: 3, team: 'آرسنال', played: 20, won: 13, drawn: 5, lost: 2, gf: 45, ga: 22, gd: 23, points: 44, form: 'LDWWW' },
+                { position: 4, team: 'تشيلسي', played: 20, won: 12, drawn: 6, lost: 2, gf: 40, ga: 25, gd: 15, points: 42, form: 'WWDWW' },
+                { position: 5, team: 'توتنهام', played: 20, won: 11, drawn: 5, lost: 4, gf: 38, ga: 28, gd: 10, points: 38, form: 'LLWDW' }
+            ];
+            
+            standingsBody.innerHTML = sampleStandings.map(team => `
+                <tr class="${team.position <= 4 ? 'champions-league-row' : ''}">
+                    <td class="pos">${team.position}</td>
+                    <td class="team">
+                        <img src="images/teams/${team.team.toLowerCase().replace(' ', '-')}.png" alt="${team.team}" class="team-logo-small">
+                        <span class="team-name">${team.team}</span>
+                    </td>
+                    <td>${team.played}</td>
+                    <td>${team.won}</td>
+                    <td>${team.drawn}</td>
+                    <td>${team.lost}</td>
+                    <td>${team.gf}</td>
+                    <td>${team.ga}</td>
+                    <td>${team.gd}</td>
+                    <td class="points">${team.points}</td>
+                </tr>
+            `).join('');
+        }
+        
+        function loadSampleTeams() {
+            const teamsContainer = document.getElementById('teams-container');
+            if (!teamsContainer) return;
+            
+            const sampleTeams = [
+                { id: 1, name: 'الأهلي', logo: 'images/teams/alahly.png', country: 'مصر', league: 'الدوري المصري' },
+                { id: 2, name: 'الزمالك', logo: 'images/teams/zamalek.png', country: 'مصر', league: 'الدوري المصري' },
+                { id: 3, name: 'مانشستر سيتي', logo: 'images/teams/man-city.png', country: 'إنجلترا', league: 'الدوري الإنجليزي' },
+                { id: 4, name: 'ليفربول', logo: 'images/teams/liverpool.png', country: 'إنجلترا', league: 'الدوري الإنجليزي' },
+                { id: 5, name: 'ريال مدريد', logo: 'images/teams/real-madrid.png', country: 'إسبانيا', league: 'الدوري الإسباني' },
+                { id: 6, name: 'برشلونة', logo: 'images/teams/barcelona.png', country: 'إسبانيا', league: 'الدوري الإسباني' }
+            ];
+            
+            teamsContainer.innerHTML = sampleTeams.map(team => `
+                <div class="team-card">
+                    <a href="team-details.html?id=${team.id}">
+                        <div class="team-card-logo">
+                            <img src="${team.logo}" alt="${team.name}">
+                        </div>
+                        <div class="team-card-info">
+                            <h4>${team.name}</h4>
+                            <p>${team.country}</p>
+                            <small>${team.league}</small>
+                        </div>
+                    </a>
+                </div>
+            `).join('');
+        }
+        
+        function showNotification(message, type = 'info') {
+            // تنفيذ بسيط للإشعارات
+            alert(`${type.toUpperCase()}: ${message}`);
+        }
+    </script>
+</body>
+</html>
